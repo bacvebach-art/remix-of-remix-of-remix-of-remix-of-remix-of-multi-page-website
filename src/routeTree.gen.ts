@@ -16,6 +16,7 @@ import { Route as ManhMoiRouteImport } from './routes/manh-moi'
 import { Route as NguoiChoiRouteImport } from './routes/nguoi-choi'
 import { Route as QuyenLucRouteImport } from './routes/quyen-luc'
 import { Route as VanHanhRouteImport } from './routes/van-hanh'
+import { Route as TaiLieuSlugRouteImport } from './routes/tai-lieu.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const VanHanhRoute = VanHanhRouteImport.update({
   path: '/van-hanh',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TaiLieuSlugRoute = TaiLieuSlugRouteImport.update({
+  id: '/tai-lieu/$slug',
+  path: '/tai-lieu/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/nguoi-choi': typeof NguoiChoiRoute
   '/quyen-luc': typeof QuyenLucRoute
   '/van-hanh': typeof VanHanhRoute
+  '/tai-lieu/$slug': typeof TaiLieuSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/nguoi-choi': typeof NguoiChoiRoute
   '/quyen-luc': typeof QuyenLucRoute
   '/van-hanh': typeof VanHanhRoute
+  '/tai-lieu/$slug': typeof TaiLieuSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/nguoi-choi': typeof NguoiChoiRoute
   '/quyen-luc': typeof QuyenLucRoute
   '/van-hanh': typeof VanHanhRoute
+  '/tai-lieu/$slug': typeof TaiLieuSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/nguoi-choi'
     | '/quyen-luc'
     | '/van-hanh'
+    | '/tai-lieu/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/nguoi-choi'
     | '/quyen-luc'
     | '/van-hanh'
+    | '/tai-lieu/$slug'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/nguoi-choi'
     | '/quyen-luc'
     | '/van-hanh'
+    | '/tai-lieu/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   NguoiChoiRoute: typeof NguoiChoiRoute
   QuyenLucRoute: typeof QuyenLucRoute
   VanHanhRoute: typeof VanHanhRoute
+  TaiLieuSlugRoute: typeof TaiLieuSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VanHanhRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tai-lieu/$slug': {
+      id: '/tai-lieu/$slug'
+      path: '/tai-lieu/$slug'
+      fullPath: '/tai-lieu/$slug'
+      preLoaderRoute: typeof TaiLieuSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   NguoiChoiRoute: NguoiChoiRoute,
   QuyenLucRoute: QuyenLucRoute,
   VanHanhRoute: VanHanhRoute,
+  TaiLieuSlugRoute: TaiLieuSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

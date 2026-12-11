@@ -9,17 +9,22 @@ export const section06: DocSection = {
     {
       group: "Hậu cung",
       label: "Phẩm Vị",
-      url: "https://docs.google.com/document/d/1pUatTi0tJDuVXsLL7ZQnHU5IoRtLcG3x_-GnVQ10aho/edit?usp=sharing",
+      page: "pham-vi",
     },
     {
       group: "Hậu cung",
       label: "Cung Quy",
-      url: "https://docs.google.com/document/d/1pUatTi0tJDuVXsLL7ZQnHU5IoRtLcG3x_-GnVQ10aho/edit?usp=sharing",
+      page: "cung-quy",
     },
     {
       group: "Hậu cung",
       label: "Lục Cục – Cung Nhân",
-      url: "https://docs.google.com/document/d/1pUatTi0tJDuVXsLL7ZQnHU5IoRtLcG3x_-GnVQ10aho/edit?usp=sharing",
+      page: "luc-cuc-cung-nhan",
+    },
+    {
+      group: "Hậu cung",
+      label: "Bổng lộc hậu cung",
+      page: "bong-loc-hau-cung",
     },
     {
       group: "Hậu cung",
@@ -29,27 +34,32 @@ export const section06: DocSection = {
     {
       group: "Quan chế",
       label: "Thiết Triều",
-      url: "https://docs.google.com/document/d/18Y3qKPGuU5epOTsSRDySweWKoWOUiNozP6JUIZew6CI/edit?tab=t.gwjwxadzou8b",
+      page: "thiet-trieu",
+    },
+    {
+      group: "Quan chế",
+      label: "Bổng lộc quan viên bản triều",
+      page: "bong-loc-quan-vien",
     },
     {
       group: "Quan chế",
       label: "Nhập Sĩ",
-      url: "https://docs.google.com/document/d/18Y3qKPGuU5epOTsSRDySweWKoWOUiNozP6JUIZew6CI/edit?tab=t.gwjwxadzou8b",
+      page: "nhap-si",
     },
     {
       group: "Quan chế",
       label: "Tước Phong - Tản Chức",
-      url: "https://docs.google.com/document/d/18Y3qKPGuU5epOTsSRDySweWKoWOUiNozP6JUIZew6CI/edit?tab=t.gwjwxadzou8b",
+      page: "tuoc-phong-tan-chuc",
     },
     {
       group: "Quan chế",
       label: "Sĩ Hoạn Châm Quy",
-      url: "https://docs.google.com/document/d/18Y3qKPGuU5epOTsSRDySweWKoWOUiNozP6JUIZew6CI/edit?tab=t.gwjwxadzou8b",
+      page: "si-hoan-cham-quy",
     },
     {
       group: "Quan chế",
       label: "Cơ Quan [Bản Mới]",
-      url: "https://docs.google.com/document/d/18Y3qKPGuU5epOTsSRDySweWKoWOUiNozP6JUIZew6CI/edit?tab=t.gwjwxadzou8b",
+      page: "co-quan",
     },
     {
       group: "Quan chế",
@@ -59,17 +69,17 @@ export const section06: DocSection = {
     {
       group: "Hoàng thất",
       label: "Chế Độ Tước Phong",
-      url: "https://docs.google.com/document/d/1HtiniOAS3WnLCkEY-lI3Vrq837EcgOa6ESd267ZA_YY/edit?tab=t.0",
+      page: "che-do-tuoc-phong",
     },
     {
       group: "Hoàng thất",
       label: "Quy Chế",
-      url: "https://docs.google.com/document/d/1HtiniOAS3WnLCkEY-lI3Vrq837EcgOa6ESd267ZA_YY/edit?tab=t.0",
+      page: "quy-che-tong-that",
     },
     {
       group: "Hoàng thất",
       label: "Hành Lễ",
-      url: "https://docs.google.com/document/d/1HtiniOAS3WnLCkEY-lI3Vrq837EcgOa6ESd267ZA_YY/edit?tab=t.0",
+      page: "hanh-le-tong-that",
     },
     {
       group: "Gia tộc",
@@ -104,7 +114,7 @@ export const section06: DocSection = {
     {
       group: "Hệ thống",
       label: "Hệ thống tiền tệ",
-      url: "https://docs.google.com/document/d/1qMEPUjgJ40ievJ3xiwcrDyZq_jJ6PywJjoadIBxlGLo/edit?tab=t.0",
+      page: "he-thong-tien-te",
     },
     {
       group: "Hệ thống",

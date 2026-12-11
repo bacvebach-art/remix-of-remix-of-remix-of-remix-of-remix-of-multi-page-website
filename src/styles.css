@@ -1008,3 +1008,101 @@ body::after {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* Reference documents: one framed page of headings, lists and ruled tables. */
+.ref-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 2.5rem 2.5rem 3rem;
+}
+.ref-page strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.ref-subheading {
+  scroll-margin-top: 6rem;
+  padding-top: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--primary);
+}
+.ref-list {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 1.4rem;
+  list-style: square;
+  line-height: 1.85;
+}
+.ref-list-ordered {
+  list-style: revert;
+}
+.ref-list-deep {
+  margin-left: 1.5rem;
+}
+.ref-list li::marker {
+  color: var(--primary);
+}
+.ref-table-scroll {
+  overflow-x: auto;
+  border: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
+}
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+.ref-table-wide {
+  min-width: 52rem;
+}
+.ref-table th,
+.ref-table td {
+  border: 1px solid var(--border);
+  padding: 0.7rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+}
+.ref-table th {
+  background: var(--background);
+  color: var(--paper);
+  font-weight: 600;
+}
+.ref-table tbody tr:nth-child(even) td {
+  background: color-mix(in oklab, var(--card) 55%, transparent);
+}
+.ref-table p + p {
+  margin-top: 0.4rem;
+}
+@media (max-width: 639px) {
+  .ref-page {
+    padding: 1.5rem 1rem 2rem;
+  }
+  .ref-table {
+    min-width: 34rem;
+  }
+  .ref-table-wide {
+    min-width: 52rem;
+  }
+}
+/* Numbered headings stay in the text serif: the display face draws digits as ornaments. */
+.ref-page .doc-heading,
+.ref-page .doc-heading-major {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+.ref-page .doc-heading {
+  font-size: 1.4rem;
+}
+.ref-page .doc-heading-major {
+  font-size: 1.5rem;
+}
+@media (max-width: 639px) {
+  .ref-page .doc-heading {
+    font-size: 1.2rem;
+  }
+  .ref-page .doc-heading-major {
+    font-size: 1.25rem;
+  }
+}

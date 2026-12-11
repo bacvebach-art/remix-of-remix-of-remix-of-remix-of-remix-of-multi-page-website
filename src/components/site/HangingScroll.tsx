@@ -22,9 +22,7 @@ export function HangingScroll({
   const windowClass = "window-antique";
   return (
     <div className={className}>
-      <div
-        className={`art-window ${shape === "square" ? "aspect-square" : "aspect-[3/4]"}`}
-      >
+      <div className={`art-window ${shape === "square" ? "aspect-square" : "aspect-[3/4]"}`}>
         <div className={`art-window-gold ${windowClass}`}>
           <div className={`art-window-mat ${windowClass}`}>
             <div className={`art-window-inner ${windowClass}`}>

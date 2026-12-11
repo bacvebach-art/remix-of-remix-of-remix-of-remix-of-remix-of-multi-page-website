@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { DocSection } from "@/content/types";
 import { sitePages, type SitePath } from "@/lib/pages";
 import { ReferencePanel } from "./ReferencePanel";
@@ -68,15 +68,37 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
                           <ul className="grid gap-x-8 sm:grid-cols-2">
                             {group.links.map((link) => (
                               <li key={link.label}>
-                                <a
-                                  href={link.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="flex items-start justify-between gap-3 border-b border-border py-3 text-foreground transition-colors hover:text-primary"
-                                >
-                                  <span>{link.label}</span>
-                                  <ArrowRight className="mt-1 size-4 shrink-0 text-primary" aria-hidden />
-                                </a>
+                                {link.page ? (
+                                  <Link
+                                    to="/tai-lieu/$slug"
+                                    params={{ slug: link.page }}
+                                    className="flex items-start justify-between gap-3 border-b border-border py-3 text-foreground transition-colors hover:text-primary"
+                                  >
+                                    <span>{link.label}</span>
+                                    <ArrowRight
+                                      className="mt-1 size-4 shrink-0 text-primary"
+                                      aria-hidden
+                                    />
+                                  </Link>
+                                ) : (
+                                  <a
+                                    href={link.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-start justify-between gap-3 border-b border-border py-3 text-foreground transition-colors hover:text-primary"
+                                  >
+                                    <span>
+                                      {link.label}
+                                      <span className="ml-2 text-xs text-muted-foreground">
+                                        Google Docs
+                                      </span>
+                                    </span>
+                                    <ArrowUpRight
+                                      className="mt-1 size-4 shrink-0 text-primary"
+                                      aria-hidden
+                                    />
+                                  </a>
+                                )}
                               </li>
                             ))}
                           </ul>

@@ -6,6 +6,7 @@ import { section04 } from "@/content/section04";
 import { section05 } from "@/content/section05";
 import { section06 } from "@/content/section06";
 import { flattenRaw, toBlocks } from "@/lib/docBlocks";
+import { referenceDocs } from "@/content/reference";
 
 // Read the limits from the actual published rules, not a separate duplicate policy.
 const general = section02.paragraphs.join("\n");
@@ -68,7 +69,7 @@ describe("Editorial publication boundaries", () => {
   });
   it("does not expose the hidden case document", () => {
     const hiddenCaseId = "1DxuOgj3B4SocUvtXnGyJ7a8k2_rEVwbG5wLYojvRMKE";
-    expect(section06.links?.some((link) => link.url.includes(hiddenCaseId))).toBe(false);
+    expect(section06.links?.some((link) => link.url?.includes(hiddenCaseId) === true)).toBe(false);
   });
 });
 
@@ -93,7 +94,40 @@ describe("Layout blocks keep the source wording", () => {
     const header = toBlocks(section03.paragraphs).find(
       (b) => b.kind === "rule" && b.children.length > 0,
     );
-    const times = header && "children" in header ? header.children.filter((c) => c.kind === "time") : [];
-    expect(times.map((t) => (t.kind === "time" ? t.name : ""))).toEqual(["Tảo", "Ngọ", "Vãn", "Dạ"]);
+    const times =
+      header && "children" in header ? header.children.filter((c) => c.kind === "time") : [];
+    expect(times.map((t) => (t.kind === "time" ? t.name : ""))).toEqual([
+      "Tảo",
+      "Ngọ",
+      "Vãn",
+      "Dạ",
+    ]);
+  });
+});
+
+describe("Reference pages stay inside the public scope", () => {
+  it("publishes no character scripts, case files or lobby-only sections", async () => {
+    const docs = await Promise.all(referenceDocs.map((d) => d.load()));
+    const text = JSON.stringify(docs);
+    for (const banned of [
+      "KỊCH BẢN",
+      "VÀNG (NGƯỜI NGOÀI)",
+      "PHH ÁN",
+      "HƯỚNG DẪN NGƯỜI CHƠI",
+      "CƠ CHẾ VẬN HÀNH",
+    ]) {
+      expect(text.includes(banned)).toBe(false);
+    }
+  });
+  it("opens every on-site link of the reference index", () => {
+    const slugs = referenceDocs.map((d) => d.slug as string);
+    const pages = (section06.links ?? []).flatMap((l) => (l.page ? [l.page] : []));
+    expect(pages.length).toBe(14);
+    expect(pages.every((page) => slugs.includes(page))).toBe(true);
+  });
+  it("keeps a source link for every document not yet on the site", () => {
+    expect((section06.links ?? []).every((l) => l.page !== undefined || l.url !== undefined)).toBe(
+      true,
+    );
   });
 });

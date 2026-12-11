@@ -31,12 +31,7 @@ export function ReferencePanel({
         <p className="reference-label">{label}</p>
         <Heading>{title}</Heading>
       </div>
-      <HangingScroll
-        src={image}
-        alt={alt}
-        priority={priority}
-        className="reference-painting"
-      />
+      <HangingScroll src={image} alt={alt} priority={priority} className="reference-painting" />
       <div className="reference-copy">{children}</div>
       <img src={floral.url} alt="" loading="lazy" className="reference-floral" />
       <img src={court.url} alt="" loading="lazy" className="reference-court" />
