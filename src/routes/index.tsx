@@ -92,7 +92,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="bg-panel py-10 lg:py-16">
+      <section className="gold-band py-10 lg:py-16">
         <div className="site-container">
           <EdictScroll
             image={scrollPalace}

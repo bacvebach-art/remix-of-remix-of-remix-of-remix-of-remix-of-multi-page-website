@@ -106,9 +106,12 @@
   --radius: 0.125rem;
   --paper: oklch(0.93 0.022 88);
   --paper-ink: oklch(0.25 0.03 160);
-  --paper-muted: oklch(0.44 0.03 150);
-  --paper-accent: oklch(0.38 0.06 158);
-  --paper-card: oklch(0.875 0.045 85);
+  --paper-muted: oklch(0.44 0.035 95);
+  --paper-accent: oklch(0.46 0.085 72);
+  --paper-card: oklch(0.86 0.07 86);
+  /* Solid gold used for bands and rails that balance the moss ground. */
+  --gold: oklch(0.76 0.105 84);
+  --gold-ink: oklch(0.22 0.035 160);
   --frame-shadow: 0 16px 36px oklch(0.12 0.03 165 / 30%);
   --background: oklch(0.195 0.028 165);
   --foreground: oklch(0.92 0.03 90);
@@ -116,7 +119,7 @@
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.79 0.075 85);
+  --primary: oklch(0.81 0.1 86);
   --primary-foreground: var(--background);
   --secondary: oklch(0.285 0.05 158);
   --secondary-foreground: var(--foreground);
@@ -126,12 +129,12 @@
   --accent-foreground: var(--foreground);
   --destructive: oklch(0.65 0.14 25);
   --destructive-foreground: var(--foreground);
-  --border: oklch(0.79 0.075 85 / 30%);
-  --input: oklch(0.79 0.075 85 / 40%);
+  --border: oklch(0.81 0.1 86 / 38%);
+  --input: oklch(0.81 0.1 86 / 45%);
   --ring: var(--primary);
   --panel: oklch(0.26 0.042 160);
   --ink: oklch(0.16 0.025 165);
-  --gold-soft: oklch(0.88 0.05 90);
+  --gold-soft: oklch(0.89 0.075 90);
   --bronze: oklch(0.62 0.09 70);
   --seal: oklch(0.5 0.17 27);
   --chart-1: var(--primary);
@@ -194,7 +197,7 @@
   --seal: var(--paper-accent);
   --card: var(--paper-card);
   --card-foreground: var(--paper-ink);
-  --border: oklch(0.38 0.06 158 / 30%);
+  --border: oklch(0.46 0.085 72 / 35%);
   background: var(--paper);
   color: var(--foreground);
   box-shadow: var(--frame-shadow);
@@ -259,6 +262,17 @@
 }
 .reference-band {
   background: linear-gradient(to bottom, var(--paper) 0 52%, var(--background) 52% 100%);
+}
+/* A full-width gold band with ink text, the counterweight to the moss ground. */
+.gold-band {
+  --foreground: var(--gold-ink);
+  --muted-foreground: oklch(0.34 0.04 150);
+  --primary: oklch(0.3 0.055 158);
+  --gold-soft: var(--gold-ink);
+  --secondary: var(--paper);
+  --border: oklch(0.3 0.055 158 / 40%);
+  background: linear-gradient(180deg, var(--gold), color-mix(in oklab, var(--gold) 86%, var(--bronze)));
+  color: var(--foreground);
 }
 .vertical-slip {
   writing-mode: horizontal-tb;
@@ -502,8 +516,8 @@ body {
   grid-template-columns: 4rem minmax(0, 1fr);
 }
 .reference-section-margin {
-  background: var(--secondary);
-  color: var(--paper);
+  background: linear-gradient(180deg, var(--gold), color-mix(in oklab, var(--gold) 82%, var(--bronze)));
+  color: var(--gold-ink);
   padding: 2.5rem 0.8rem;
   font-family: var(--font-display);
   font-size: 1.75rem;
@@ -1076,9 +1090,9 @@ a:hover > .theme-arrow { background: var(--gold-soft); color: var(--background);
 .theme-shelf-han { margin-right: 18px; font-family: var(--font-calligraphy); font-size: 34px; letter-spacing: 0.3em; }
 .theme-shelf-hint { font-size: 12px; letter-spacing: 0.16em; color: var(--muted-foreground); }
 .theme-shelf { overflow-x: auto; overflow-y: hidden; scrollbar-color: var(--primary) var(--paper); }
-.theme-shelf-strip { position: relative; display: flex; list-style: none; margin: 0; padding: 0 48px; min-width: 100%; width: max-content; height: 595px; background: color-mix(in oklab, var(--paper) 92%, var(--paper-ink)); }
+.theme-shelf-strip { position: relative; display: flex; list-style: none; margin: 0; padding: 0 48px; min-width: 100%; width: max-content; height: 595px; background: var(--gold); }
 .theme-shelf-strip::before { content: ""; position: absolute; inset: 24% 0 33%; background: var(--secondary); }
-.theme-shelf-strip::after { content: ""; position: absolute; inset: 67% 0 0; background-image: radial-gradient(circle, color-mix(in oklab, var(--paper-ink) 8%, transparent) 7px, transparent 7.5px); background-size: 46px 46px; }
+.theme-shelf-strip::after { content: ""; position: absolute; inset: 67% 0 0; background-image: radial-gradient(circle, color-mix(in oklab, var(--paper-ink) 12%, transparent) 7px, transparent 7.5px); background-size: 46px 46px; }
 .theme-shelf-strip li { position: relative; z-index: 1; flex: 0 0 260px; }
 .theme-shelf-link { position: absolute; inset: 0; display: block; }
 .theme-shelf-book { position: absolute; left: 0; width: 106px; padding: 14px 9px 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; background: var(--paper); color: var(--paper-ink); box-shadow: var(--frame-shadow); transition: transform 0.3s ease; }
