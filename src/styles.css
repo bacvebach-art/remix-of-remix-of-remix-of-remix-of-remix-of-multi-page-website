@@ -623,7 +623,7 @@ body::after {
   inset: 8px;
   border: 1px solid var(--border);
   pointer-events: none;
-  z-index: 50;
+  z-index: -1;
 }
 .reference-panel { background: color-mix(in oklab, var(--background) 82%, transparent); }
 .word-column { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; writing-mode: horizontal-tb; line-height: 1.6; }
@@ -906,7 +906,7 @@ body::after {
   flex: none;
   border: 1px solid var(--border);
   border-bottom: 0;
-  padding: 0.7rem 1.1rem 0.65rem;
+  padding: 0.7rem 0.9rem 0.65rem;
   font-size: 0.875rem;
   color: var(--muted-foreground);
   transition:
@@ -1075,13 +1075,39 @@ body::after {
 }
 @media (max-width: 639px) {
   .ref-page {
-    padding: 1.5rem 1rem 2rem;
+    padding: 2rem 1.35rem 2.25rem;
   }
+  /* Narrow tables fit the sheet and wrap; only wide ones scroll sideways. */
   .ref-table {
-    min-width: 34rem;
+    font-size: 0.84rem;
+    overflow-wrap: anywhere;
+  }
+  .ref-table th,
+  .ref-table td {
+    padding: 0.55rem 0.6rem;
   }
   .ref-table-wide {
     min-width: 52rem;
+    overflow-wrap: normal;
+  }
+  .ref-entry {
+    padding: 0.8rem 0.9rem;
+  }
+}
+/* Below desktop the tabs wrap into rows instead of being cut at the screen edge. */
+@media (max-width: 1023px) {
+  .ref-tabs {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+    overflow: visible;
+  }
+  .ref-tabs a {
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 0.85rem;
+  }
+  .ref-tabs a[aria-current] {
+    border-color: var(--paper);
   }
 }
 /* Numbered headings stay in the text serif: the display face draws digits as ornaments. */

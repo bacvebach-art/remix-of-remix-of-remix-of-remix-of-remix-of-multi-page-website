@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { RefBlock, RefDoc, RefRun } from "@/content/reference/types";
@@ -144,13 +143,6 @@ export function RefDocView({
   groups: readonly Group[];
 }) {
   const siblings = groups.find((g) => g.name === doc.group)?.docs ?? [];
-  // On narrow screens the tab row scrolls sideways: keep the open document's tab in view.
-  const tabs = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const row = tabs.current;
-    const active = row?.querySelector<HTMLElement>("[aria-current]");
-    if (row && active) row.scrollLeft = active.offsetLeft - row.offsetLeft - 16;
-  }, [doc.slug]);
   const ids = doc.blocks.map((_, i) => `muc-${i + 1}`);
   // Jump list: the document's own major headings, or the next level when it has only one.
   const level = (l: number) =>
@@ -183,7 +175,7 @@ export function RefDocView({
           {doc.title}
         </h1>
         {siblings.length > 1 ? (
-          <nav ref={tabs} aria-label={`Tài liệu trong nhóm ${doc.group}`} className="ref-tabs">
+          <nav aria-label={`Tài liệu trong nhóm ${doc.group}`} className="ref-tabs">
             {siblings.map((item) => (
               <Link
                 key={item.slug}
