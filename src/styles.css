@@ -77,10 +77,15 @@
   --color-seal: var(--seal);
   --color-paper: var(--paper);
   --color-paper-ink: var(--paper-ink);
-  --font-display: "Noto Serif Variable", Georgia, serif;
+  --font-display: "PHH Display", "Noto Serif Variable", Georgia, serif;
   --font-sans: "Noto Serif Variable", Georgia, "Times New Roman", serif;
-  --font-theme-display: var(--font-display);
+  --font-theme-display: "PHH Display", "Noto Serif Variable", serif;
   --font-calligraphy: "PHH Calligraphy", serif;
+}
+@font-face {
+  font-family: "PHH Display";
+  src: url("/__l5e/assets-v1/5a2ec71f-6c3f-4512-aa37-c6bfc2dcb7b9/theme-display.woff") format("woff");
+  font-display: swap;
 }
 @font-face {
   font-family: "PHH Calligraphy";
@@ -306,7 +311,7 @@ body {
   font-family: var(--font-display);
   font-size: 2.5rem;
   line-height: 1.4;
-  font-weight: 500;
+  font-weight: 400;
   text-wrap: pretty;
   overflow-wrap: normal;
   word-break: normal;
@@ -657,14 +662,14 @@ body::after {
 .theme-home-title h1 {
   font-family: var(--font-theme-display);
   font-size: 88px;
-  line-height: 1.2;
+  line-height: 0.98;
   font-weight: 400;
   color: var(--gold-soft);
   margin: 24px 0;
 }
 .theme-home-title h1 span { display: block; }
-.theme-home-title h1 span:first-child { margin-left: 0; }
-.theme-home-title h1 span:last-child { margin-left: 0; color: var(--primary); }
+.theme-home-title h1 span:first-child { margin-left: 60px; }
+.theme-home-title h1 span:last-child { margin-left: 32px; color: var(--primary); }
 .theme-home-intro { max-width: 360px; font-size: 12px; line-height: 1.9; color: var(--muted-foreground); }
 .theme-home-gallery { position: relative; height: 360px; }
 .theme-book {
@@ -755,7 +760,7 @@ body::after {
   .theme-home { grid-template-columns: minmax(0, 1fr); padding: 32px 24px 40px; gap: 36px; }
   .theme-home-title { padding-left: 22px; }
   .theme-han { left: 16px; font-size: 22px; }
-  .theme-home-title h1 { display: flex; flex-wrap: wrap; gap: 8px; font-size: 40px; line-height: 1.5; margin-block: 16px; }
+  .theme-home-title h1 { display: flex; flex-wrap: wrap; gap: 8px; font-size: 56px; margin-block: 20px; }
   .theme-home-title h1 span { display: inline; margin: 0 !important; }
   .theme-home-intro { font-size: 12px; }
   .theme-home-gallery { height: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
