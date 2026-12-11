@@ -8,6 +8,20 @@
       "when": 1796977742033,
       "tag": "0000_mat_vong_activities",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796978246190,
+      "tag": "0001_restore_signup_ledgers",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796978348282,
+      "tag": "0002_mat_vong_reward_variables",
+      "breakpoints": true
     }
   ]
 }

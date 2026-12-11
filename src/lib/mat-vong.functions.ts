@@ -154,5 +154,6 @@ export const applyMvAdmin = createServerFn({ method: "POST" })
     if (role !== true) return { ok: false as const, error: "FORBIDDEN" };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const result = await supabaseAdmin.rpc("mv_action", { _user: context.userId, _action: data.action, _data: data });
+    if (result.error) console.error("Mật Vọng admin action failed:", result.error.message);
     return result.error ? { ok: false as const, error: mvErrorCode(result.error.message) } : { ok: true as const };
   });

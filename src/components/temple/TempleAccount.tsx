@@ -7,7 +7,7 @@ import { saveCharacterName } from "@/lib/temple.functions";
 import { useTempleState } from "./useTemple";
 
 // Session-driven strip at the top of every temple page: sign-in prompt, or the player's ledger.
-export function TempleAccount() {
+export function TempleAccount({ area = "temple" }: { area?: "temple" | "mat-vong" }) {
   const { ready, user, state, loading, refresh } = useTempleState();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -25,14 +25,14 @@ export function TempleAccount() {
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
-    void navigate({ to: "/chinh-giac-cung", replace: true });
+    void navigate({ to: area === "mat-vong" ? "/mat-vong" : "/chinh-giac-cung", replace: true });
   }
 
   if (!ready) return <div className="temple-account" aria-hidden />;
   if (!user) {
     return (
       <div className="temple-account">
-        <p>Đăng nhập để nhận lượt quay, ghi nhận công đức và xin xăm.</p>
+        <p>{area === "mat-vong" ? "Đăng nhập để phát lệnh, theo dõi tin tức và gửi suy luận tại Mật Vọng." : "Đăng nhập để nhận lượt quay, ghi nhận công đức và xin xăm."}</p>
         <Link to="/auth" className="temple-btn">
           Đăng nhập
         </Link>

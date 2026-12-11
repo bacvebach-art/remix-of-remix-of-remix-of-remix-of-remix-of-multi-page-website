@@ -81,6 +81,8 @@ export function RumorPanel() {
   const { state } = useMv();
   const write = useMvWrite();
   const [scope, setScope] = useState<Scope>("public");
+  const checking = write.isPending && write.variables?.action === "check";
+  const lastCheck = state?.checks[0];
   return <div className="mv-stack">
     <p className="ref-text">Chỉ gửi tin đồn trong mạch diễn. QTV xét tình tiết, thân phận và đối tượng trước khi phát tin; thời hạn xử lý là 48 giờ. Mỗi tuần gửi tối đa 1 tin, điều tra nguồn tin tối đa 2 lần; lượt làm mới thứ Sáu, không cộng dồn.</p>
     <MvGate>
@@ -104,6 +106,13 @@ export function RumorPanel() {
         </article>)}
       </section>
       <section className="mv-stack"><h2 className="doc-heading">Kết quả điều tra nguồn tin</h2>
+        <div className="mv-wheel-stage" aria-busy={checking}>
+          <div className="mv-wheel-pointer" aria-hidden>▼</div>
+          <div className={`mv-wheel ${checking ? "is-spinning" : ""}`} data-result={lastCheck?.success ? "success" : "empty"} aria-hidden>
+            <span>Có kết quả<br />chính xác</span><span>Không có<br />manh mối</span>
+          </div>
+          <p className="ref-text" role="status">{checking ? "Đang điều tra nguồn tin…" : lastCheck ? (lastCheck.success ? "Kết quả gần nhất: điều tra chính xác." : "Kết quả gần nhất: không có manh mối.") : "Chọn một bản tin và trả phí điều tra để quay nhận kết quả."}</p>
+        </div>
         {!state?.checks.length ? <p className="ref-text">Chưa có kết quả điều tra.</p> : state.checks.map((r) => <article key={r.id} className="mv-card"><p className="label-caps">{when(r.created_at)}</p><h3>{r.success ? "Điều tra có kết quả chính xác" : "Điều tra không có manh mối"}</h3>{r.success ? <p className="ref-text">Người tung tin: <strong>{r.author_name}</strong>. {r.witness ? "Bạn có thể chụp kết quả và liên hệ QTV thuê NPC làm chứng." : "Không hỗ trợ NPC làm chứng cho phạm vi này."}</p> : null}</article>)}
       </section>
       <section className="mv-stack"><h2 className="doc-heading">Tin đồn đã gửi</h2>
