@@ -17,6 +17,10 @@ export function SiteHeader() {
               {page.label}
             </Link>
           ))}
+          {/* The temple is an activity area, not a chapter, so it sits after the reading order. */}
+          <Link to="/chinh-giac-cung" activeProps={{ className: "is-active" }}>
+            Chính Giác Cung
+          </Link>
         </nav>
       </div>
     </header>

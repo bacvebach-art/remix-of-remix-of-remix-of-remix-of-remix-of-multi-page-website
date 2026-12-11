@@ -10,17 +10,34 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ChinhGiacCungRouteImport } from './routes/chinh-giac-cung'
 import { Route as CotTruyenRouteImport } from './routes/cot-truyen'
 import { Route as DinhHuongRouteImport } from './routes/dinh-huong'
 import { Route as ManhMoiRouteImport } from './routes/manh-moi'
 import { Route as NguoiChoiRouteImport } from './routes/nguoi-choi'
 import { Route as QuyenLucRouteImport } from './routes/quyen-luc'
 import { Route as VanHanhRouteImport } from './routes/van-hanh'
+import { Route as ChinhGiacCungIndexRouteImport } from './routes/chinh-giac-cung.index'
+import { Route as ChinhGiacCungDangHuongRouteImport } from './routes/chinh-giac-cung.dang-huong'
+import { Route as ChinhGiacCungQtvRouteImport } from './routes/chinh-giac-cung.qtv'
+import { Route as ChinhGiacCungVongQuayRouteImport } from './routes/chinh-giac-cung.vong-quay'
+import { Route as ChinhGiacCungXinXamRouteImport } from './routes/chinh-giac-cung.xin-xam'
 import { Route as TaiLieuSlugRouteImport } from './routes/tai-lieu.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChinhGiacCungRoute = ChinhGiacCungRouteImport.update({
+  id: '/chinh-giac-cung',
+  path: '/chinh-giac-cung',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CotTruyenRoute = CotTruyenRouteImport.update({
@@ -53,6 +70,31 @@ const VanHanhRoute = VanHanhRouteImport.update({
   path: '/van-hanh',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChinhGiacCungIndexRoute = ChinhGiacCungIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ChinhGiacCungRoute,
+} as any)
+const ChinhGiacCungDangHuongRoute = ChinhGiacCungDangHuongRouteImport.update({
+  id: '/dang-huong',
+  path: '/dang-huong',
+  getParentRoute: () => ChinhGiacCungRoute,
+} as any)
+const ChinhGiacCungQtvRoute = ChinhGiacCungQtvRouteImport.update({
+  id: '/qtv',
+  path: '/qtv',
+  getParentRoute: () => ChinhGiacCungRoute,
+} as any)
+const ChinhGiacCungVongQuayRoute = ChinhGiacCungVongQuayRouteImport.update({
+  id: '/vong-quay',
+  path: '/vong-quay',
+  getParentRoute: () => ChinhGiacCungRoute,
+} as any)
+const ChinhGiacCungXinXamRoute = ChinhGiacCungXinXamRouteImport.update({
+  id: '/xin-xam',
+  path: '/xin-xam',
+  getParentRoute: () => ChinhGiacCungRoute,
+} as any)
 const TaiLieuSlugRoute = TaiLieuSlugRouteImport.update({
   id: '/tai-lieu/$slug',
   path: '/tai-lieu/$slug',
@@ -61,70 +103,112 @@ const TaiLieuSlugRoute = TaiLieuSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/chinh-giac-cung': typeof ChinhGiacCungRouteWithChildren
   '/cot-truyen': typeof CotTruyenRoute
   '/dinh-huong': typeof DinhHuongRoute
   '/manh-moi': typeof ManhMoiRoute
   '/nguoi-choi': typeof NguoiChoiRoute
   '/quyen-luc': typeof QuyenLucRoute
   '/van-hanh': typeof VanHanhRoute
+  '/chinh-giac-cung/dang-huong': typeof ChinhGiacCungDangHuongRoute
+  '/chinh-giac-cung/qtv': typeof ChinhGiacCungQtvRoute
+  '/chinh-giac-cung/vong-quay': typeof ChinhGiacCungVongQuayRoute
+  '/chinh-giac-cung/xin-xam': typeof ChinhGiacCungXinXamRoute
   '/tai-lieu/$slug': typeof TaiLieuSlugRoute
+  '/chinh-giac-cung/': typeof ChinhGiacCungIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/cot-truyen': typeof CotTruyenRoute
   '/dinh-huong': typeof DinhHuongRoute
   '/manh-moi': typeof ManhMoiRoute
   '/nguoi-choi': typeof NguoiChoiRoute
   '/quyen-luc': typeof QuyenLucRoute
   '/van-hanh': typeof VanHanhRoute
+  '/chinh-giac-cung/dang-huong': typeof ChinhGiacCungDangHuongRoute
+  '/chinh-giac-cung/qtv': typeof ChinhGiacCungQtvRoute
+  '/chinh-giac-cung/vong-quay': typeof ChinhGiacCungVongQuayRoute
+  '/chinh-giac-cung/xin-xam': typeof ChinhGiacCungXinXamRoute
   '/tai-lieu/$slug': typeof TaiLieuSlugRoute
+  '/chinh-giac-cung': typeof ChinhGiacCungIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/chinh-giac-cung': typeof ChinhGiacCungRouteWithChildren
   '/cot-truyen': typeof CotTruyenRoute
   '/dinh-huong': typeof DinhHuongRoute
   '/manh-moi': typeof ManhMoiRoute
   '/nguoi-choi': typeof NguoiChoiRoute
   '/quyen-luc': typeof QuyenLucRoute
   '/van-hanh': typeof VanHanhRoute
+  '/chinh-giac-cung/dang-huong': typeof ChinhGiacCungDangHuongRoute
+  '/chinh-giac-cung/qtv': typeof ChinhGiacCungQtvRoute
+  '/chinh-giac-cung/vong-quay': typeof ChinhGiacCungVongQuayRoute
+  '/chinh-giac-cung/xin-xam': typeof ChinhGiacCungXinXamRoute
   '/tai-lieu/$slug': typeof TaiLieuSlugRoute
+  '/chinh-giac-cung/': typeof ChinhGiacCungIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
+    | '/chinh-giac-cung'
     | '/cot-truyen'
     | '/dinh-huong'
     | '/manh-moi'
     | '/nguoi-choi'
     | '/quyen-luc'
     | '/van-hanh'
+    | '/chinh-giac-cung/dang-huong'
+    | '/chinh-giac-cung/qtv'
+    | '/chinh-giac-cung/vong-quay'
+    | '/chinh-giac-cung/xin-xam'
     | '/tai-lieu/$slug'
+    | '/chinh-giac-cung/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/cot-truyen'
     | '/dinh-huong'
     | '/manh-moi'
     | '/nguoi-choi'
     | '/quyen-luc'
     | '/van-hanh'
+    | '/chinh-giac-cung/dang-huong'
+    | '/chinh-giac-cung/qtv'
+    | '/chinh-giac-cung/vong-quay'
+    | '/chinh-giac-cung/xin-xam'
     | '/tai-lieu/$slug'
+    | '/chinh-giac-cung'
   id:
     | '__root__'
     | '/'
+    | '/auth'
+    | '/chinh-giac-cung'
     | '/cot-truyen'
     | '/dinh-huong'
     | '/manh-moi'
     | '/nguoi-choi'
     | '/quyen-luc'
     | '/van-hanh'
+    | '/chinh-giac-cung/dang-huong'
+    | '/chinh-giac-cung/qtv'
+    | '/chinh-giac-cung/vong-quay'
+    | '/chinh-giac-cung/xin-xam'
     | '/tai-lieu/$slug'
+    | '/chinh-giac-cung/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
+  ChinhGiacCungRoute: typeof ChinhGiacCungRouteWithChildren
   CotTruyenRoute: typeof CotTruyenRoute
   DinhHuongRoute: typeof DinhHuongRoute
   ManhMoiRoute: typeof ManhMoiRoute
@@ -141,6 +225,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chinh-giac-cung': {
+      id: '/chinh-giac-cung'
+      path: '/chinh-giac-cung'
+      fullPath: '/chinh-giac-cung'
+      preLoaderRoute: typeof ChinhGiacCungRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cot-truyen': {
@@ -185,6 +283,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VanHanhRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/chinh-giac-cung/': {
+      id: '/chinh-giac-cung/'
+      path: '/'
+      fullPath: '/chinh-giac-cung/'
+      preLoaderRoute: typeof ChinhGiacCungIndexRouteImport
+      parentRoute: typeof ChinhGiacCungRoute
+    }
+    '/chinh-giac-cung/dang-huong': {
+      id: '/chinh-giac-cung/dang-huong'
+      path: '/dang-huong'
+      fullPath: '/chinh-giac-cung/dang-huong'
+      preLoaderRoute: typeof ChinhGiacCungDangHuongRouteImport
+      parentRoute: typeof ChinhGiacCungRoute
+    }
+    '/chinh-giac-cung/qtv': {
+      id: '/chinh-giac-cung/qtv'
+      path: '/qtv'
+      fullPath: '/chinh-giac-cung/qtv'
+      preLoaderRoute: typeof ChinhGiacCungQtvRouteImport
+      parentRoute: typeof ChinhGiacCungRoute
+    }
+    '/chinh-giac-cung/vong-quay': {
+      id: '/chinh-giac-cung/vong-quay'
+      path: '/vong-quay'
+      fullPath: '/chinh-giac-cung/vong-quay'
+      preLoaderRoute: typeof ChinhGiacCungVongQuayRouteImport
+      parentRoute: typeof ChinhGiacCungRoute
+    }
+    '/chinh-giac-cung/xin-xam': {
+      id: '/chinh-giac-cung/xin-xam'
+      path: '/xin-xam'
+      fullPath: '/chinh-giac-cung/xin-xam'
+      preLoaderRoute: typeof ChinhGiacCungXinXamRouteImport
+      parentRoute: typeof ChinhGiacCungRoute
+    }
     '/tai-lieu/$slug': {
       id: '/tai-lieu/$slug'
       path: '/tai-lieu/$slug'
@@ -195,8 +328,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ChinhGiacCungRouteChildren {
+  ChinhGiacCungDangHuongRoute: typeof ChinhGiacCungDangHuongRoute
+  ChinhGiacCungQtvRoute: typeof ChinhGiacCungQtvRoute
+  ChinhGiacCungVongQuayRoute: typeof ChinhGiacCungVongQuayRoute
+  ChinhGiacCungXinXamRoute: typeof ChinhGiacCungXinXamRoute
+  ChinhGiacCungIndexRoute: typeof ChinhGiacCungIndexRoute
+}
+
+const ChinhGiacCungRouteChildren: ChinhGiacCungRouteChildren = {
+  ChinhGiacCungDangHuongRoute: ChinhGiacCungDangHuongRoute,
+  ChinhGiacCungQtvRoute: ChinhGiacCungQtvRoute,
+  ChinhGiacCungVongQuayRoute: ChinhGiacCungVongQuayRoute,
+  ChinhGiacCungXinXamRoute: ChinhGiacCungXinXamRoute,
+  ChinhGiacCungIndexRoute: ChinhGiacCungIndexRoute,
+}
+
+const ChinhGiacCungRouteWithChildren = ChinhGiacCungRoute._addFileChildren(
+  ChinhGiacCungRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
+  ChinhGiacCungRoute: ChinhGiacCungRouteWithChildren,
   CotTruyenRoute: CotTruyenRoute,
   DinhHuongRoute: DinhHuongRoute,
   ManhMoiRoute: ManhMoiRoute,

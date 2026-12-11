@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
+import { AuthProvider } from "@/hooks/use-auth";
 import dragonTheme from "@/assets/theme-dragon-night.jpg.asset.json";
 
 const SITE_TITLE = "Phủ Hách Hòa — Triều Đại Hòa";
@@ -129,6 +130,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+     <AuthProvider>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div className="flex min-h-screen flex-col">
         <svg aria-hidden width="0" height="0" className="absolute">
@@ -144,6 +146,7 @@ function RootComponent() {
         </main>
         <SiteFooter />
       </div>
+     </AuthProvider>
     </QueryClientProvider>
   );
 }

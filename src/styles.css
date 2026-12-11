@@ -1219,3 +1219,136 @@ a:hover > .theme-arrow { background: var(--gold-soft); color: var(--background);
   .theme-shelf-strip { padding-inline: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .theme-card, .theme-shelf-book { transition: none; } }
+
+/* Chính Giác Cung: activity pages on the shared paper sheet. */
+.temple-tabs a[aria-current] { border-color: var(--paper); background: var(--paper); color: var(--paper-ink); font-weight: 600; }
+.temple-sheet > * + * { margin-top: 2rem; }
+.temple-account { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; min-height: 3.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; }
+.temple-account-who { min-width: 0; }
+.temple-account-who strong { margin-right: 0.75rem; font-size: 1.1rem; }
+.temple-account-mail { font-size: 0.8rem; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.temple-ledger { display: grid; grid-template-columns: repeat(4, auto); gap: 0 1.75rem; }
+.temple-ledger dt { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-foreground); }
+.temple-ledger dd { font-size: 1.35rem; font-weight: 600; color: var(--primary); }
+.temple-btn { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--foreground); background: var(--foreground); color: var(--paper); padding: 0.55rem 1.25rem; font-size: 0.9rem; font-weight: 500; transition: opacity 0.2s; }
+.temple-btn:hover:not(:disabled) { opacity: 0.88; }
+.temple-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.temple-btn-lg { padding: 0.8rem 2.25rem; font-size: 1rem; letter-spacing: 0.06em; }
+.temple-link { color: var(--primary); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+.temple-link + .temple-link { margin-left: 0.9rem; }
+.temple-link:disabled { opacity: 0.5; }
+.temple-input { border: 1px solid var(--border); background: color-mix(in oklab, var(--card) 35%, transparent); padding: 0.45rem 0.7rem; font-size: 0.9rem; color: var(--foreground); min-width: 0; }
+.temple-inline-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-size: 0.875rem; }
+.temple-error { margin-top: 0.75rem; color: oklch(0.45 0.16 27); font-size: 0.9rem; }
+.temple-note { margin-top: 0.75rem; color: var(--muted-foreground); font-size: 0.875rem; }
+.temple-block { margin-top: 2.75rem; }
+.temple-block > * + * { margin-top: 1rem; }
+.temple-log li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.75rem; border-bottom: 1px solid var(--border); padding: 0.6rem 0; font-size: 0.92rem; }
+.temple-log time { color: var(--muted-foreground); font-size: 0.8rem; }
+.temple-details { margin-top: 1rem; border: 1px solid var(--border); padding: 0.9rem 1.1rem; }
+.temple-details summary { cursor: pointer; font-weight: 600; }
+.temple-details[open] summary { margin-bottom: 1rem; }
+.temple-summary { border: 1px solid var(--border); background: color-mix(in oklab, var(--card) 45%, transparent); padding: 1rem 1.1rem; font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.temple-cards { display: grid; gap: 1rem; margin-top: 2.25rem; }
+.temple-card { position: relative; display: grid; gap: 0.6rem; height: 100%; border: 1px solid var(--border); background: color-mix(in oklab, var(--card) 40%, transparent); padding: 1.5rem; transition: background-color 0.2s; }
+.temple-card:hover { background: var(--card); }
+.temple-card-han { font-family: var(--font-calligraphy); font-size: 2.5rem; line-height: 1; color: var(--primary); }
+.temple-card-title { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.2; color: var(--primary); }
+.temple-card-text { font-size: 0.92rem; line-height: 1.7; }
+@media (min-width: 768px) { .temple-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.prize-board { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(11, auto); gap: 4px; margin-top: 1.5rem; }
+.prize-cell { grid-column: var(--ct); grid-row: var(--rt); display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1; min-width: 0; border: 1px solid var(--border); background: color-mix(in oklab, var(--card) 45%, transparent); text-align: center; line-height: 1.1; transition: background-color 0.08s, color 0.08s; }
+.prize-cell b { font-size: 0.85rem; font-weight: 700; }
+.prize-cell span { font-size: 0.56rem; letter-spacing: 0.02em; color: var(--muted-foreground); }
+.prize-cell[data-tone="1"] { background: color-mix(in oklab, var(--gold) 38%, var(--paper)); }
+.prize-cell[data-tone="2"] { background: color-mix(in oklab, var(--background) 14%, var(--paper)); }
+.prize-cell[data-tone="3"] { background: color-mix(in oklab, var(--seal) 14%, var(--paper)); }
+.prize-cell[data-tone="4"] { background: color-mix(in oklab, var(--background) 26%, var(--paper)); }
+.prize-gate b { font-family: var(--font-calligraphy); font-size: 1.3rem; color: var(--primary); }
+.prize-cell.is-lit { background: var(--background); border-color: var(--background); color: var(--paper); box-shadow: 0 0 0 2px var(--gold); }
+.prize-cell.is-lit span, .prize-cell.is-lit b { color: var(--paper); }
+.prize-centre { grid-column: 2 / 7; grid-row: 2 / 11; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1rem; text-align: center; }
+.prize-centre-note { color: var(--muted-foreground); }
+.prize-result-group { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-foreground); }
+.prize-result-label { font-family: var(--font-sans); font-size: 1.7rem; font-weight: 700; line-height: 1.25; color: var(--primary); }
+.prize-result-story { margin-top: 0.4rem; max-width: 26rem; font-size: 0.95rem; line-height: 1.6; }
+@media (min-width: 768px) {
+  .prize-board { grid-template-columns: repeat(11, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); gap: 6px; }
+  .prize-cell { grid-column: var(--cw); grid-row: var(--rw); }
+  .prize-cell b { font-size: 1.05rem; }
+  .prize-cell span { font-size: 0.66rem; }
+  .prize-centre { grid-column: 2 / 11; grid-row: 2 / 7; }
+}
+
+.offer-layout { display: grid; gap: 2rem; margin-top: 1.5rem; }
+.offer-groups { display: grid; gap: 1.75rem; min-width: 0; }
+.offer-list { margin-top: 0.75rem; }
+.offer-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.15rem 1rem; border-bottom: 1px solid var(--border); padding: 0.6rem 0.5rem; }
+.offer-list li.is-chosen { background: color-mix(in oklab, var(--card) 55%, transparent); }
+.offer-name { font-weight: 500; }
+.offer-cost { grid-column: 1; font-size: 0.8rem; color: var(--muted-foreground); }
+.offer-stepper { grid-column: 2; grid-row: 1 / 3; display: inline-flex; align-items: center; border: 1px solid var(--border); }
+.offer-stepper button { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; }
+.offer-stepper button:disabled { opacity: 0.3; cursor: not-allowed; }
+.offer-stepper output { width: 2rem; text-align: center; font-weight: 600; }
+.offer-summary { align-self: start; border: 1px solid color-mix(in oklab, var(--primary) 60%, transparent); padding: 1.25rem; }
+.offer-summary > * + * { margin-top: 1rem; }
+.offer-empty { color: var(--muted-foreground); font-size: 0.9rem; }
+.offer-chosen li, .offer-totals div { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; padding: 0.2rem 0; }
+.offer-totals { border-top: 1px solid var(--border); padding-top: 0.75rem; }
+.offer-totals dd { font-weight: 700; color: var(--primary); }
+.offer-target { display: grid; gap: 0.5rem; font-size: 0.9rem; }
+.offer-target legend { margin-bottom: 0.4rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-foreground); }
+.offer-summary .temple-btn-lg { width: 100%; }
+@media (min-width: 900px) {
+  .offer-layout { grid-template-columns: minmax(0, 1fr) 19rem; }
+  .offer-summary { position: sticky; top: 1.5rem; }
+}
+.milestones li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; border-bottom: 1px solid var(--border); padding: 0.65rem 0.5rem; font-size: 0.95rem; }
+.milestones b { color: var(--primary); font-size: 1.05rem; }
+.milestones li.is-reached { background: color-mix(in oklab, var(--gold) 30%, transparent); }
+.gift-list { columns: 1; column-gap: 2rem; }
+.gift-list li { display: flex; justify-content: space-between; gap: 1rem; break-inside: avoid; border-bottom: 1px solid var(--border); padding: 0.45rem 0; font-size: 0.88rem; }
+.gift-list li span:last-child { flex: none; color: var(--muted-foreground); }
+@media (min-width: 900px) { .gift-list { columns: 2; } }
+
+.fortune-stage { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; margin-top: 2rem; text-align: center; }
+.fortune-tube { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 5px; width: 6.5rem; height: 9.5rem; transform-origin: 50% 100%; }
+.fortune-tube i { width: 7px; height: 100%; background: var(--gold); border: 1px solid color-mix(in oklab, var(--primary) 60%, transparent); }
+.fortune-tube i:nth-child(2) { height: 88%; }
+.fortune-tube i:nth-child(3) { height: 96%; }
+.fortune-tube i:nth-child(4) { height: 84%; }
+.fortune-tube i:nth-child(5) { height: 92%; }
+.fortune-tube span { position: absolute; inset: 38% 0 0; display: grid; place-items: center; background: var(--background); color: var(--paper); font-family: var(--font-calligraphy); font-size: 2rem; border-radius: 0 0 0.9rem 0.9rem; }
+.fortune-tube.is-shaking { animation: fortune-shake 0.35s ease-in-out infinite; }
+@keyframes fortune-shake { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.fortune-card { margin: 2.5rem auto 0; max-width: 44rem; border: 1px solid color-mix(in oklab, var(--primary) 60%, transparent); border-top: 6px solid var(--primary); padding: 2rem 1.5rem; }
+.fortune-card[data-tone="hung"] { border-top-color: oklch(0.45 0.16 27); }
+.fortune-card[data-tone="binh"] { border-top-color: var(--muted-foreground); }
+.fortune-card > * + * { margin-top: 1.25rem; }
+.fortune-card header { text-align: center; }
+.fortune-card header > * + * { margin-top: 0.5rem; }
+.fortune-level { display: inline-block; border: 1px solid currentColor; padding: 0.2rem 0.9rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--primary); }
+.fortune-card[data-tone="hung"] .fortune-level { color: oklch(0.45 0.16 27); }
+.fortune-card h3 { font-family: var(--font-display); font-size: 2rem; line-height: 1.2; color: var(--primary); }
+.fortune-han { font-family: var(--font-calligraphy); font-size: 1.6rem; letter-spacing: 0.25em; }
+.fortune-theme { font-style: italic; color: var(--muted-foreground); }
+.fortune-poem { display: grid; gap: 0.25rem; border-block: 1px solid var(--border); padding: 1.1rem 0; text-align: center; font-size: 1.05rem; line-height: 1.7; }
+.fortune-task { border-left: 3px solid var(--primary); background: color-mix(in oklab, var(--card) 45%, transparent); padding: 1rem 1.1rem; }
+.fortune-task > * + * { margin-top: 0.6rem; }
+.fortune-meaning { font-size: 0.92rem; line-height: 1.7; color: var(--muted-foreground); }
+.fortune-task-text { font-weight: 500; line-height: 1.7; }
+
+.qtv-form { display: grid; grid-template-columns: repeat(2, minmax(0, 6.5rem)); gap: 0.5rem; align-items: end; font-size: 0.75rem; }
+.qtv-form label { display: grid; gap: 0.2rem; }
+.qtv-form .temple-input { width: 100%; }
+.qtv-note { grid-column: 1 / -1; }
+.auth-sheet { max-width: 30rem; margin-inline: auto; padding: 2.5rem 2rem; }
+.google-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 1.75rem; border: 1px solid #747775; background: #ffffff; color: #1f1f1f; padding: 10px 12px; font-size: 14px; line-height: 20px; font-weight: 500; }
+.google-btn:disabled { opacity: 0.6; }
+@media (max-width: 639px) {
+  .temple-ledger { grid-template-columns: repeat(2, auto); gap: 0.5rem 1.75rem; }
+  .temple-log li { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .fortune-tube.is-shaking { animation: none; } }
