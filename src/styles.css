@@ -104,7 +104,7 @@
   /* Distance from a full-width band's edge to the shared content column. */
   --edge: max(var(--gutter), calc((100% - var(--site-width)) / 2));
   --radius: 0.125rem;
-  --paper: oklch(0.94 0.012 100);
+  --paper: oklch(0.93 0.022 88);
   --paper-ink: oklch(0.25 0.03 160);
   --paper-muted: oklch(0.44 0.03 150);
   --paper-accent: oklch(0.38 0.06 158);
@@ -183,8 +183,9 @@
   color: var(--primary);
 }
 
-/* Paper and ink are contrasting surfaces within one theme, not separate modes. */
-.paper-surface {
+/* Paper sheets sit on the moss ground like the home cards; bands themselves stay dark. */
+.paper-surface,
+.book-paper {
   --foreground: var(--paper-ink);
   --muted-foreground: var(--paper-muted);
   --primary: var(--paper-accent);
@@ -196,6 +197,7 @@
   --border: oklch(0.38 0.06 158 / 30%);
   background: var(--paper);
   color: var(--foreground);
+  box-shadow: var(--frame-shadow);
 }
 .art-window {
   filter: drop-shadow(var(--frame-shadow));
@@ -500,7 +502,7 @@ body {
   grid-template-columns: 4rem minmax(0, 1fr);
 }
 .reference-section-margin {
-  background: var(--background);
+  background: var(--secondary);
   color: var(--paper);
   padding: 2.5rem 0.8rem;
   font-family: var(--font-display);

@@ -33,7 +33,7 @@ function Page() {
 
 function Missing() {
   return (
-    <div className="paper-surface py-24">
+    <div className="py-24">
       <div className="doc-container">
         <h1 className="font-display text-4xl text-primary">Không tìm thấy tài liệu</h1>
         <Link to="/van-hanh" className="mt-6 inline-block underline">
@@ -47,7 +47,7 @@ function Missing() {
 function Failed({ error }: ErrorComponentProps) {
   console.error(error);
   return (
-    <div className="paper-surface py-24">
+    <div className="py-24">
       <div className="doc-container">
         <h1 className="font-display text-4xl text-primary">Chưa mở được tài liệu</h1>
         <p className="mt-4">Bạn thử tải lại trang.</p>

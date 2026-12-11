@@ -42,10 +42,10 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
       </header>
 
       {/* Each section is one ruled book page: the numeral in the margin column, the text beside it */}
-      <div className="paper-surface space-y-10 py-12 lg:space-y-14 lg:py-20">
+      <div className="space-y-10 py-12 lg:space-y-14 lg:py-20">
         {sections.map((section) => (
           <section key={section.roman} className="doc-container">
-            <div className="reference-section frame-box">
+            <div className="reference-section frame-box paper-surface">
               <p aria-hidden className="reference-section-margin">
                 {section.roman}
               </p>
@@ -136,7 +136,7 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
         ))}
       </div>
 
-      <nav aria-label="Chương trước và chương sau" className="paper-surface py-12 lg:py-16">
+      <nav aria-label="Chương trước và chương sau" className="pb-12 lg:pb-16">
         <div className="doc-container grid gap-4 sm:grid-cols-2">
           {prev ? (
             <Link

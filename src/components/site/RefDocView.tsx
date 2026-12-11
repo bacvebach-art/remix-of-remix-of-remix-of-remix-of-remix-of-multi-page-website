@@ -123,7 +123,7 @@ export function RefDocView({ doc, prev, next }: { doc: RefDoc; prev: Neighbour; 
   const jumps = level(1).length >= 3 ? level(1) : level(2).length >= 3 ? level(2) : [];
 
   return (
-    <article className="paper-surface">
+    <article>
       <header className="doc-container pt-12 lg:pt-16">
         <Link to="/van-hanh" className="label-caps inline-flex items-center gap-2 hover:underline">
           <ArrowLeft className="size-4" aria-hidden />
@@ -135,7 +135,7 @@ export function RefDocView({ doc, prev, next }: { doc: RefDoc; prev: Neighbour; 
       </header>
 
       <div className="doc-container py-10 lg:py-14">
-        <div className="frame-box ref-page">
+        <div className="frame-box ref-page paper-surface">
           {jumps.length > 0 ? (
             <nav aria-label="Các mục trong tài liệu" className="doc-jump">
               {jumps.map((jump) => (

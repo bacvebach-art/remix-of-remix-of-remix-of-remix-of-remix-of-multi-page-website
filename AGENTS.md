@@ -36,7 +36,7 @@ use the editor.
 - Content pages are listed once in `src/lib/pages.ts`; header, footer, home tiles and prev/next read it. Why: adding a page means one entry plus one route file.
 - Document text lives in `src/content/sectionNN.ts`, one file per public section, imported only by its content route; retain editorial audience metadata and source links instead of importing linked working drafts. Why: preserves approved wording and prevents hidden or unfinished material from entering the public bundle.
 - Content routes render through `src/components/site/DocPage.tsx` and set head() with `pageHead` from `src/lib/seo.ts`. Why: one layout and one metadata shape for every chapter.
-- The site uses one token theme with contextual paper-surface overrides in `src/styles.css`; components use semantic tokens only. Why: alternating paper and ink bands stay legible without a theme switch.
+- The site uses one token theme; bands stay on the dark ground and `.paper-surface` (also `.book-paper`) marks a framed sheet that overrides the tokens for ink-on-paper, never a full-width band; components use semantic tokens only. Why: every page shares the home screen's ground-and-card palette.
 - Paintings render through `HangingScroll` in one window shape (the notched-corner antique frame) at one size; text uses `BookFrame`, and the horizontal painting scroll uses `EdictScroll`. Why: the user asked for a single frame style for all paintings.
 
 - ReferencePanel supplies center, horizontal-crossing and vertical-column compositions for home and chapter covers. Why: shared composition axes reproduce the supplied reference boards without duplicating page positioning.

@@ -21,7 +21,7 @@ export function HandScroll({
   return (
     <div className={`flex items-stretch ${className}`}>
       <Rod />
-      <div className="min-w-0 flex-1 bg-paper py-1.5">
+      <div className="paper-surface min-w-0 flex-1 py-1.5">
         <div className="h-full border-y border-primary/40">{children}</div>
       </div>
       <Rod />

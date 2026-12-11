@@ -69,7 +69,7 @@ function Index() {
         </ReferencePanel>
       </section>
 
-      <section className="paper-surface">
+      <section>
         <div className="site-container py-12 lg:py-16">
           <BookFrame>
             <ul className="grid sm:grid-cols-3">
@@ -112,7 +112,7 @@ function Index() {
 
       <ChapterShelf />
       <section>
-        <div className="paper-surface py-16 lg:py-20">
+        <div className="py-16 lg:py-20">
           <HandScroll className="site-container">
             <p className="px-6 py-10 text-center font-display text-2xl leading-relaxed text-foreground italic sm:px-14 sm:text-3xl">
               Thật giả lẫn lộn sau từng lớp rèm châu, giữa chốn đế đô phồn hoa này, liệu có ai sẽ
