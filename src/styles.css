@@ -202,9 +202,12 @@
   color: var(--foreground);
   box-shadow: var(--frame-shadow);
 }
-/* Every painting is simply cut to one shape (an upright oval) with a single hairline around it. */
+/* Paintings are cut to one family of round shapes (circle, upright oval, capsule) with a single hairline. */
 .art-window {
   --art-shape: 50%;
+}
+.art-capsule {
+  --art-shape: 9999px;
 }
 .art-window-gold {
   padding: 6px;

@@ -1,9 +1,15 @@
 import type { ReactNode } from "react";
 import floral from "@/assets/peony-crane.png.asset.json";
 import court from "@/assets/palace-terrace.png.asset.json";
-import { HangingScroll } from "./HangingScroll";
+import { HangingScroll, type ArtShape } from "./HangingScroll";
 
 export type ReferenceLayout = "center" | "horizontal" | "vertical";
+// Each composition has its own round shape so pages vary while staying in one family.
+const SHAPE: Record<ReferenceLayout, ArtShape> = {
+  center: "round",
+  horizontal: "oval",
+  vertical: "capsule",
+};
 export function ReferencePanel({
   layout,
   image,
@@ -31,7 +37,12 @@ export function ReferencePanel({
         <p className="reference-label">{label}</p>
         <Heading>{title}</Heading>
       </div>
-      <HangingScroll src={image} alt={alt} priority={priority} className="reference-painting" />
+      <HangingScroll
+        src={image}
+        alt={alt}
+        shape={SHAPE[layout]}
+        priority={priority}
+        className="reference-painting" />
       <div className="reference-copy">{children}</div>
       <img src={floral.url} alt="" loading="lazy" className="reference-floral" />
       <img src={court.url} alt="" loading="lazy" className="reference-court" />

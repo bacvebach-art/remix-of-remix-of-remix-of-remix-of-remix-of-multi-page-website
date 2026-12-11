@@ -1,17 +1,23 @@
 import type { ReactNode } from "react";
 
-// Every painting is cut to the same shape with one hairline outline; no mount or rods.
+// Paintings are cut to one of three round shapes with one hairline outline; no mount or rods.
+export type ArtShape = "oval" | "round" | "capsule";
+const RATIO: Record<ArtShape, string> = {
+  oval: "aspect-[3/4]",
+  round: "aspect-square",
+  capsule: "aspect-[2/3]",
+};
 export function HangingScroll({
   src,
   alt,
-  shape = "tall",
+  shape = "oval",
   priority = false,
   caption,
   className = "",
 }: {
   src: string;
   alt: string;
-  shape?: "tall" | "square";
+  shape?: ArtShape;
   priority?: boolean;
   detailSrc?: string;
   detailAlt?: string;
@@ -21,7 +27,7 @@ export function HangingScroll({
 }) {
   return (
     <div className={className}>
-      <div className={`art-window ${shape === "square" ? "aspect-square" : "aspect-[3/4]"}`}>
+      <div className={`art-window art-${shape} ${RATIO[shape]}`}>
         <div className="art-window-gold">
           <div className="art-window-mat">
             <div className="art-window-inner">
