@@ -202,9 +202,9 @@
   color: var(--foreground);
   box-shadow: var(--frame-shadow);
 }
-/* Every painting is simply cut to one shape (an arch) with a single hairline around it. */
+/* Every painting is simply cut to one shape (an upright oval) with a single hairline around it. */
 .art-window {
-  --art-shape: 9999px 9999px 0 0;
+  --art-shape: 50%;
 }
 .art-window-gold {
   padding: 6px;
