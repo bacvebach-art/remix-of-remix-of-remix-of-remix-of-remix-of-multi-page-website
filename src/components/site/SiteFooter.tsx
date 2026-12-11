@@ -6,7 +6,7 @@ export function SiteFooter() {
     <footer className="border-t border-primary/40 bg-ink">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:px-10">
         <div>
-          <p className="border-l-2 border-seal pl-4 font-display text-3xl font-semibold text-gold-soft">
+          <p className="border-l-2 border-seal pl-4 font-display text-3xl text-gold-soft">
             {SITE_NAME}
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">

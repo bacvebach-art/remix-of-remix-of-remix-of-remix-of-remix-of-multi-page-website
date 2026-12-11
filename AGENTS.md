@@ -44,3 +44,5 @@ use the editor.
 - ThemeHome and ChapterShelf derive all reading links and chapter labels from sitePages. Why: the imported book-card compositions must retain the existing public reading order.
 - WordColumn renders stacked labels as whitespace-delimited upright spans, while long descriptions use normal horizontal paragraphs. Why: vertical compositions stay readable without clipped or rotated Vietnamese words.
 - Display headings use the uploaded sample site's display font (`PHH Display`) with the bundled Vietnamese-capable variable serif as fallback and body font; reserve the imported calligraphy font for CJK decoration. Why: the user wants the sample site's typography kept as-is.
+- Every band aligns to one content column: `.site-container` (home, header, footer), `.doc-container` (chapter pages) and the `--edge` offset for full-width panels; text boxes share the `.frame-box` ruled frame and repeated cards keep one size. Why: the user rejected misaligned blocks and mismatched frames.
+- Custom CSS reads raw theme variables (`var(--primary)`), not the `--color-*` aliases. Why: the aliases resolve at the root and ignore `.paper-surface` overrides.

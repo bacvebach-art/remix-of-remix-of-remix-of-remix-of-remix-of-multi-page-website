@@ -7,7 +7,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-3 lg:flex-row lg:items-center lg:justify-between lg:px-10">
         <Link
           to="/"
-          className="border-l-2 border-seal pl-3 font-display text-2xl font-semibold text-primary"
+          className="border-l-2 border-seal pl-3 font-display text-2xl text-primary"
         >
           {SITE_NAME}
         </Link>

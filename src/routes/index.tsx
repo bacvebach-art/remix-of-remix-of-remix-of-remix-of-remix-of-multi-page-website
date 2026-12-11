@@ -70,7 +70,7 @@ function Index() {
       </section>
 
       <section className="paper-surface">
-        <div className="mx-auto max-w-7xl px-5 py-12 lg:px-10 lg:py-16">
+        <div className="site-container py-12 lg:py-16">
           <BookFrame>
             <ul className="grid sm:grid-cols-3">
               {PILLARS.map((pillar) => (
@@ -93,7 +93,7 @@ function Index() {
       </section>
 
       <section className="bg-panel py-10 lg:py-16">
-        <div className="mx-auto max-w-7xl px-5 lg:px-10">
+        <div className="site-container">
           <EdictScroll
             image={scrollPalace}
             alt="Tranh cuộn cổ vẽ phi tần và quan lại quây quần trong ngự hoa viên"
@@ -112,8 +112,8 @@ function Index() {
 
       <ChapterShelf />
       <section>
-        <div className="paper-surface px-5 py-16 lg:py-20">
-          <HandScroll className="mx-auto max-w-5xl">
+        <div className="paper-surface py-16 lg:py-20">
+          <HandScroll className="site-container">
             <p className="px-6 py-10 text-center font-display text-2xl leading-relaxed text-foreground italic sm:px-14 sm:text-3xl">
               Thật giả lẫn lộn sau từng lớp rèm châu, giữa chốn đế đô phồn hoa này, liệu có ai sẽ
               vẹn toàn bước ra khỏi cuộc phân tranh?

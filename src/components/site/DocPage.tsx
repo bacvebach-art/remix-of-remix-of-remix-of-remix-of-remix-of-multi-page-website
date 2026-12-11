@@ -30,8 +30,8 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
           <p>{page.blurb}</p>
         </ReferencePanel>
       </header>
-      <div className="paper-surface border-b border-border px-5 py-8 lg:px-10">
-        <div className="mx-auto max-w-6xl">
+      <div className="paper-surface border-b border-border py-8">
+        <div className="doc-container">
           <EdictScroll
             image={page.image}
             alt={page.alt}
@@ -40,16 +40,16 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
             slip={page.label}
             seal={["Hách", "Hòa"]}
           >
-            <p className="text-xs text-primary">Phủ Hách Hòa · Chương {page.order}</p>
+            <p className="label-caps">Phủ Hách Hòa · Chương {page.order}</p>
           </EdictScroll>
         </div>
       </div>
 
       {/* Each section is one ruled book page: the numeral in the margin column, the text beside it */}
-      <div className="paper-surface mx-auto space-y-10 px-5 py-12 lg:space-y-14 lg:px-10 lg:py-20">
+      <div className="paper-surface space-y-10 py-12 lg:space-y-14 lg:py-20">
         {sections.map((section) => (
-          <section key={section.roman} className="mx-auto max-w-5xl">
-            <div className="reference-section">
+          <section key={section.roman} className="doc-container">
+            <div className="reference-section frame-box">
               <p aria-hidden className="reference-section-margin">
                 {section.roman}
               </p>
@@ -119,64 +119,63 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
         ))}
       </div>
 
-      <nav
-        aria-label="Chương trước và chương sau"
-        className="paper-surface grid gap-4 px-5 py-12 sm:grid-cols-2 lg:px-[max(2.5rem,calc((100%-64rem)/2))] lg:py-16"
-      >
-        {prev ? (
-          <Link
-            to={prev.to}
-            className="group flex items-center gap-4 border-y-2 border-double border-primary/50 bg-card/40 p-6 transition-colors hover:bg-card"
-          >
-            <ArrowLeft className="size-5 shrink-0 text-primary" aria-hidden />
-            <span className="min-w-0">
-              <span className="label-caps block">Chương trước</span>
-              <span className="mt-2 block font-display text-2xl text-foreground group-hover:text-primary">
-                {prev.label}
+      <nav aria-label="Chương trước và chương sau" className="paper-surface py-12 lg:py-16">
+        <div className="doc-container grid gap-4 sm:grid-cols-2">
+          {prev ? (
+            <Link
+              to={prev.to}
+              className="group flex items-center gap-4 frame-box bg-card/40 p-6 transition-colors hover:bg-card"
+            >
+              <ArrowLeft className="size-5 shrink-0 text-primary" aria-hidden />
+              <span className="min-w-0">
+                <span className="label-caps block">Chương trước</span>
+                <span className="mt-2 block font-display text-2xl text-foreground group-hover:text-primary">
+                  {prev.label}
+                </span>
               </span>
-            </span>
-          </Link>
-        ) : (
-          <Link
-            to="/"
-            className="group flex items-center gap-4 border-y-2 border-double border-primary/50 bg-card/40 p-6 transition-colors hover:bg-card"
-          >
-            <ArrowLeft className="size-5 shrink-0 text-primary" aria-hidden />
-            <span className="min-w-0">
-              <span className="label-caps block">Quay lại</span>
-              <span className="mt-2 block font-display text-2xl text-foreground group-hover:text-primary">
-                Trang chủ
+            </Link>
+          ) : (
+            <Link
+              to="/"
+              className="group flex items-center gap-4 frame-box bg-card/40 p-6 transition-colors hover:bg-card"
+            >
+              <ArrowLeft className="size-5 shrink-0 text-primary" aria-hidden />
+              <span className="min-w-0">
+                <span className="label-caps block">Quay lại</span>
+                <span className="mt-2 block font-display text-2xl text-foreground group-hover:text-primary">
+                  Trang chủ
+                </span>
               </span>
-            </span>
-          </Link>
-        )}
-        {next ? (
-          <Link
-            to={next.to}
-            className="group flex items-center justify-end gap-4 border-y-2 border-double border-primary/50 bg-card/40 p-6 text-right transition-colors hover:bg-card"
-          >
-            <span className="min-w-0">
-              <span className="label-caps block">Chương sau</span>
-              <span className="mt-2 block font-display text-2xl text-foreground group-hover:text-primary">
-                {next.label}
+            </Link>
+          )}
+          {next ? (
+            <Link
+              to={next.to}
+              className="group flex items-center justify-end gap-4 frame-box bg-card/40 p-6 text-right transition-colors hover:bg-card"
+            >
+              <span className="min-w-0">
+                <span className="label-caps block">Chương sau</span>
+                <span className="mt-2 block font-display text-2xl text-foreground group-hover:text-primary">
+                  {next.label}
+                </span>
               </span>
-            </span>
-            <ArrowRight className="size-5 shrink-0 text-primary" aria-hidden />
-          </Link>
-        ) : (
-          <Link
-            to="/"
-            className="group flex items-center justify-end gap-4 border-y-2 border-double border-primary/50 bg-card/40 p-6 text-right transition-colors hover:bg-card"
-          >
-            <span className="min-w-0">
-              <span className="label-caps block">Hết</span>
-              <span className="mt-2 block font-display text-2xl text-foreground group-hover:text-primary">
-                Về trang chủ
+              <ArrowRight className="size-5 shrink-0 text-primary" aria-hidden />
+            </Link>
+          ) : (
+            <Link
+              to="/"
+              className="group flex items-center justify-end gap-4 frame-box bg-card/40 p-6 text-right transition-colors hover:bg-card"
+            >
+              <span className="min-w-0">
+                <span className="label-caps block">Hết</span>
+                <span className="mt-2 block font-display text-2xl text-foreground group-hover:text-primary">
+                  Về trang chủ
+                </span>
               </span>
-            </span>
-            <ArrowRight className="size-5 shrink-0 text-primary" aria-hidden />
-          </Link>
-        )}
+              <ArrowRight className="size-5 shrink-0 text-primary" aria-hidden />
+            </Link>
+          )}
+        </div>
       </nav>
     </article>
   );
