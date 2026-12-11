@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// Every painting hangs in the same notched-corner window with gold / paper / gold mounting.
+// Every painting hangs in the same scroll mount: paper border, gold hairline, rods above and below.
 export function HangingScroll({
   src,
   alt,
@@ -19,14 +19,13 @@ export function HangingScroll({
   caption?: ReactNode;
   className?: string;
 }) {
-  const windowClass = "window-antique";
   return (
     <div className={className}>
       <div className={`art-window ${shape === "square" ? "aspect-square" : "aspect-[3/4]"}`}>
-        <div className={`art-window-gold ${windowClass}`}>
-          <div className={`art-window-mat ${windowClass}`}>
-            <div className={`art-window-inner ${windowClass}`}>
-              <div className={`art-window-image overflow-hidden ${windowClass}`}>
+        <div className="art-window-gold">
+          <div className="art-window-mat">
+            <div className="art-window-inner">
+              <div className="art-window-image overflow-hidden">
                 <img
                   src={src}
                   alt={alt}

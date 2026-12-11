@@ -1,10 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import scrollPalace from "@/assets/scroll-palace.jpg";
-import { EdictScroll } from "@/components/site/EdictScroll";
 import { BookFrame } from "@/components/site/BookFrame";
 import { HandScroll } from "@/components/site/HandScroll";
 import { ReferencePanel } from "@/components/site/ReferencePanel";
-import { SectionLabel } from "@/components/site/SectionLabel";
 import { ThemeHome } from "@/components/site/ThemeHome";
 import { ChapterShelf } from "@/components/site/ChapterShelf";
 
@@ -89,24 +87,6 @@ function Index() {
               ))}
             </ul>
           </BookFrame>
-        </div>
-      </section>
-
-      <section className="gold-band py-10 lg:py-16">
-        <div className="site-container">
-          <EdictScroll
-            image={scrollPalace}
-            alt="Tranh cuộn cổ vẽ phi tần và quan lại quây quần trong ngự hoa viên"
-            width={1904}
-            height={816}
-            slip="Phủ Hách Hòa"
-            seal={["Hách", "Hòa"]}
-          >
-            <SectionLabel en="Phủ Hách Hòa" vi="Triều Đại Hòa" />
-            <h2 className="mt-4 font-display text-3xl font-medium text-foreground sm:text-4xl">
-              Giới thiệu sân chơi
-            </h2>
-          </EdictScroll>
         </div>
       </section>
 
