@@ -97,6 +97,7 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Mở sơ đồ cung thất"
+                        className="frame-box block p-2.5"
                       >
                         <img
                           src={image.src}
@@ -104,7 +105,7 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
                           width={1418}
                           height={591}
                           loading="lazy"
-                          className="h-auto w-full border border-primary/30"
+                          className="h-auto w-full"
                         />
                       </a>
                       <figcaption className="mt-3 text-center text-sm text-muted-foreground">
