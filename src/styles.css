@@ -382,8 +382,8 @@ body {
 }
 .reference-center .reference-painting {
   position: absolute;
-  width: 33%;
-  max-width: 360px;
+  width: 28%;
+  max-width: 300px;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
@@ -475,9 +475,9 @@ body {
 }
 .reference-vertical .reference-painting {
   position: absolute;
-  width: 36%;
-  max-width: 370px;
-  left: 58%;
+  width: 28%;
+  max-width: 300px;
+  left: 63%;
   top: 50%;
   transform: translateY(-50%);
 }

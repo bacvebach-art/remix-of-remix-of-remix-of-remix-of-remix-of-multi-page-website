@@ -37,7 +37,7 @@ use the editor.
 - Document text lives in `src/content/sectionNN.ts`, one file per public section, imported only by its content route; retain editorial audience metadata and source links instead of importing linked working drafts. Why: preserves approved wording and prevents hidden or unfinished material from entering the public bundle.
 - Content routes render through `src/components/site/DocPage.tsx` and set head() with `pageHead` from `src/lib/seo.ts`. Why: one layout and one metadata shape for every chapter.
 - The site uses one token theme with contextual paper-surface overrides in `src/styles.css`; components use semantic tokens only. Why: alternating paper and ink bands stay legible without a theme switch.
-- Paintings render through `HangingScroll` with antique, octagonal or lobed windows; text uses `BookFrame`, and horizontal painting scrolls use `EdictScroll`. Why: shared framing keeps every chapter consistent with the reference.
+- Paintings render through `HangingScroll` in one window shape (the notched-corner antique frame) at one size; text uses `BookFrame`, and horizontal painting scrolls use `EdictScroll`. Why: the user asked for a single frame style for all paintings.
 
 - ReferencePanel supplies center, horizontal-crossing and vertical-column compositions for home and chapter covers. Why: shared composition axes reproduce the supplied reference boards without duplicating page positioning.
 - Adapt uploaded compiled websites into native shared presentation components; never execute their bundled app or import their routes, demo state, or business data. Why: reuse the visual theme without replacing approved content or the existing router.

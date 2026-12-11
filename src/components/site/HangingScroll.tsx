@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// Ornamental picture windows share the same gold / paper / gold mounting.
+// Every painting hangs in the same notched-corner window with gold / paper / gold mounting.
 export function HangingScroll({
   src,
   alt,
@@ -8,7 +8,6 @@ export function HangingScroll({
   priority = false,
   caption,
   className = "",
-  ornament,
 }: {
   src: string;
   alt: string;
@@ -19,13 +18,12 @@ export function HangingScroll({
   vignette?: boolean;
   caption?: ReactNode;
   className?: string;
-  ornament?: "lobed" | "octagon" | "antique";
 }) {
-  const windowClass = `window-${ornament ?? (shape === "square" ? "octagon" : "antique")}`;
+  const windowClass = "window-antique";
   return (
     <div className={className}>
       <div
-        className={`art-window ${shape === "square" || ornament === "lobed" || ornament === "octagon" ? "aspect-square" : "aspect-[3/4]"}`}
+        className={`art-window ${shape === "square" ? "aspect-square" : "aspect-[3/4]"}`}
       >
         <div className={`art-window-gold ${windowClass}`}>
           <div className={`art-window-mat ${windowClass}`}>

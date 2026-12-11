@@ -35,7 +35,6 @@ export function ReferencePanel({
         src={image}
         alt={alt}
         priority={priority}
-        ornament={layout === "center" ? "lobed" : layout === "horizontal" ? "antique" : "octagon"}
         className="reference-painting"
       />
       <div className="reference-copy">{children}</div>
