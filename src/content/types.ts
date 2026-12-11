@@ -4,6 +4,6 @@ export type DocSection = {
   note?: string;
   paragraphs: string[];
   audience: "web" | "both";
-  links?: { label: string; url: string }[];
+  links?: { label: string; url: string; group?: string }[];
   images?: { src: string; alt: string; caption: string }[];
 };

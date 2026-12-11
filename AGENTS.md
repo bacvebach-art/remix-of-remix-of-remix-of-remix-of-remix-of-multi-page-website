@@ -37,7 +37,7 @@ use the editor.
 - Document text lives in `src/content/sectionNN.ts`, one file per public section, imported only by its content route; retain editorial audience metadata and source links instead of importing linked working drafts. Why: preserves approved wording and prevents hidden or unfinished material from entering the public bundle.
 - Content routes render through `src/components/site/DocPage.tsx` and set head() with `pageHead` from `src/lib/seo.ts`. Why: one layout and one metadata shape for every chapter.
 - The site uses one token theme with contextual paper-surface overrides in `src/styles.css`; components use semantic tokens only. Why: alternating paper and ink bands stay legible without a theme switch.
-- Paintings render through `HangingScroll` in one window shape (the notched-corner antique frame) at one size; text uses `BookFrame`, and horizontal painting scrolls use `EdictScroll`. Why: the user asked for a single frame style for all paintings.
+- Paintings render through `HangingScroll` in one window shape (the notched-corner antique frame) at one size; text uses `BookFrame`, and the horizontal painting scroll uses `EdictScroll`. Why: the user asked for a single frame style for all paintings.
 
 - ReferencePanel supplies center, horizontal-crossing and vertical-column compositions for home and chapter covers. Why: shared composition axes reproduce the supplied reference boards without duplicating page positioning.
 - Adapt uploaded compiled websites into native shared presentation components; never execute their bundled app or import their routes, demo state, or business data. Why: reuse the visual theme without replacing approved content or the existing router.
@@ -46,3 +46,5 @@ use the editor.
 - Display headings use the uploaded sample site's display font (`PHH Display`) with the bundled Vietnamese-capable variable serif as fallback and body font; reserve the imported calligraphy font for CJK decoration. Why: the user wants the sample site's typography kept as-is.
 - Every band aligns to one content column: `.site-container` (home, header, footer), `.doc-container` (chapter pages) and the `--edge` offset for full-width panels; text boxes share the `.frame-box` ruled frame and repeated cards keep one size. Why: the user rejected misaligned blocks and mismatched frames.
 - Custom CSS reads raw theme variables (`var(--primary)`), not the `--color-*` aliases. Why: the aliases resolve at the root and ignore `.paper-surface` overrides.
+- Chapter text is laid out by `toBlocks` in `src/lib/docBlocks.ts` (pure classification of source paragraphs, each leaf keeps its `raw` string) and drawn by `DocBlocks`; content files stay plain paragraph lists. Why: richer layout without rewriting or dropping approved wording, checked by a test.
+- `EdictScroll` appears only on the home page; chapter pages go from the cover panel straight to the text. Why: the user wants the painting scroll as the site's opening scene only.

@@ -5,6 +5,7 @@ import { section03 } from "@/content/section03";
 import { section04 } from "@/content/section04";
 import { section05 } from "@/content/section05";
 import { section06 } from "@/content/section06";
+import { flattenRaw, toBlocks } from "@/lib/docBlocks";
 
 // Read the limits from the actual published rules, not a separate duplicate policy.
 const general = section02.paragraphs.join("\n");
@@ -68,5 +69,31 @@ describe("Editorial publication boundaries", () => {
   it("does not expose the hidden case document", () => {
     const hiddenCaseId = "1DxuOgj3B4SocUvtXnGyJ7a8k2_rEVwbG5wLYojvRMKE";
     expect(section06.links?.some((link) => link.url.includes(hiddenCaseId))).toBe(false);
+  });
+});
+
+describe("Layout blocks keep the source wording", () => {
+  it.each([
+    ["I", section01],
+    ["II", section02],
+    ["III", section03],
+    ["IV", section04],
+    ["V", section05],
+    ["VI", section06],
+  ] as const)("section %s loses and reorders nothing", (_roman, section) => {
+    expect(flattenRaw(toBlocks(section.paragraphs))).toEqual([...section.paragraphs]);
+  });
+  it("lays out the eleven general rules as numbered clauses", () => {
+    const clauses = toBlocks(section02.paragraphs).filter((b) => b.kind === "clause");
+    expect(clauses.map((c) => c.marker)).toEqual(
+      Array.from({ length: 11 }, (_, i) => String(i + 1)),
+    );
+  });
+  it("keeps the four time periods together under the post-header rule", () => {
+    const header = toBlocks(section03.paragraphs).find(
+      (b) => b.kind === "rule" && b.children.length > 0,
+    );
+    const times = header && "children" in header ? header.children.filter((c) => c.kind === "time") : [];
+    expect(times.map((t) => (t.kind === "time" ? t.name : ""))).toEqual(["Tảo", "Ngọ", "Vãn", "Dạ"]);
   });
 });

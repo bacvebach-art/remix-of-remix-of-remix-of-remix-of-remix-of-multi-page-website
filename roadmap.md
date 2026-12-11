@@ -1,5 +1,4 @@
 # Công việc
-- [x] Sửa font tiếng Việt và căn chỉnh tiêu đề, chữ trên các nền sáng/tối.
-- [x] Đổi nhãn dọc thành từ nguyên vẹn xếp xuống, bỏ chữ mô tả xoay và bị cắt trong mục lục.
-- [x] Kiểm tra bảy trang và mục lục trên máy tính, điện thoại.
-- [x] Căn mọi khối theo một lề chung, thống nhất khung viền và kích thước thẻ.
+- [x] Trình bày lại nội dung hai tệp PHH trên các trang chương với bố cục, trang trí phù hợp.
+- [x] Bỏ khối tranh cuộn khỏi các trang chương, chỉ giữ ở trang chủ.
+- [x] Kiểm tra sáu trang chương và trang chủ trên máy tính và điện thoại.

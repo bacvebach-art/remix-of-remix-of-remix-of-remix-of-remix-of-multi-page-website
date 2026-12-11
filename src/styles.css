@@ -780,3 +780,231 @@ body::after {
   .theme-edict-copy { padding: 24px 4px 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .theme-book, .theme-shelf-book { transition: none; } }
+
+/* Chapter text blocks: ruled lists, hall cards and story pages inside a section frame. */
+.doc-list {
+  border-top: 1px solid var(--border);
+}
+.doc-row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.doc-row-sub {
+  margin-left: 4rem;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+}
+.doc-row-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--foreground);
+  text-wrap: pretty;
+}
+.doc-marker {
+  font-family: var(--font-sans);
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--primary);
+}
+.doc-list-nested {
+  border-top: 0;
+}
+.doc-list-nested .doc-row {
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 0;
+}
+.doc-list-nested .doc-row-sub {
+  margin-left: 3rem;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+}
+.doc-list-nested .doc-marker {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.doc-list-nested .doc-row-sub .doc-marker {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+.doc-times {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-left: 3rem;
+  border: 1px solid var(--border);
+  background: var(--border);
+}
+.doc-times > div {
+  background: var(--paper);
+  padding: 0.9rem 1rem;
+}
+.doc-term {
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 1.1rem 1.25rem;
+}
+.doc-tail {
+  border-left: 1px solid color-mix(in oklab, var(--primary) 60%, transparent);
+  padding-left: 1rem;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--muted-foreground);
+}
+.doc-place {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1rem;
+  border-top: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
+  padding-top: 1.75rem;
+}
+.doc-heading,
+.doc-heading-major {
+  scroll-margin-top: 6rem;
+  font-family: var(--font-display);
+  color: var(--primary);
+}
+.doc-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+.doc-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: color-mix(in oklab, var(--primary) 45%, transparent);
+}
+.doc-heading-major {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-top: 1rem;
+  font-size: 2rem;
+  line-height: 1.2;
+  text-align: center;
+}
+.doc-heading-major::before,
+.doc-heading-major::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: color-mix(in oklab, var(--primary) 45%, transparent);
+}
+.doc-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.doc-jump a {
+  border: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  color: var(--primary);
+  transition: background-color 0.2s;
+}
+.doc-jump a:hover {
+  background: var(--card);
+}
+.doc-tag {
+  border: 1px solid color-mix(in oklab, var(--primary) 50%, transparent);
+  background: var(--card);
+  padding: 0.05rem 0.4rem;
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+}
+.doc-example {
+  border-left: 1px solid color-mix(in oklab, var(--primary) 60%, transparent);
+  background: var(--card);
+  padding: 1rem 1rem 1rem 1.25rem;
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.85;
+}
+.doc-opening {
+  border-bottom: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
+  padding-bottom: 1.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.4;
+  color: var(--primary);
+  text-wrap: balance;
+}
+.doc-dropcap::first-letter {
+  float: left;
+  margin: 0.1em 0.6rem 0 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 3.6rem;
+  line-height: 0.85;
+  color: var(--primary);
+}
+.doc-closing {
+  border-top: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
+  padding-top: 1.75rem;
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.8;
+  text-align: center;
+  color: var(--primary);
+  text-wrap: balance;
+}
+.doc-links {
+  border-top: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
+}
+.doc-links-row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1rem 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
+}
+@media (max-width: 639px) {
+  .doc-row,
+  .doc-place {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+  .doc-marker {
+    font-size: 1.35rem;
+  }
+  .doc-row-sub {
+    margin-left: 1.5rem;
+  }
+  .doc-list-nested .doc-row-sub {
+    margin-left: 0;
+  }
+  .doc-times {
+    margin-left: 0;
+  }
+  .doc-times > div {
+    padding: 0.7rem 0.75rem;
+  }
+  .doc-row .frame-box {
+    margin-left: -2.6rem;
+  }
+  .doc-heading {
+    font-size: 1.45rem;
+  }
+  .doc-heading-major {
+    font-size: 1.6rem;
+  }
+  .doc-links-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 640px) {
+  .doc-times {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

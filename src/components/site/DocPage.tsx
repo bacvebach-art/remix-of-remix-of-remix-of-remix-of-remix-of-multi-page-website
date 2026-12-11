@@ -3,10 +3,20 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { DocSection } from "@/content/types";
 import { sitePages, type SitePath } from "@/lib/pages";
 import { ReferencePanel } from "./ReferencePanel";
-import { EdictScroll } from "./EdictScroll";
+import { DocBlocks } from "./DocBlocks";
+import { toBlocks } from "@/lib/docBlocks";
 
-// Paragraphs that open with a worked example are set apart as asides.
-const isExample = (text: string) => /^(Ví dụ|Chẳng hạn)/.test(text);
+// Links keep the grouping of the source index: one row per master document.
+function groupLinks(links: NonNullable<DocSection["links"]>) {
+  const groups: { name: string; links: typeof links }[] = [];
+  for (const link of links) {
+    const name = link.group ?? "";
+    const group = groups.find((g) => g.name === name);
+    if (group) group.links.push(link);
+    else groups.push({ name, links: [link] });
+  }
+  return groups;
+}
 
 export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[] }) {
   const index = sitePages.findIndex((p) => p.to === to);
@@ -30,20 +40,6 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
           <p>{page.blurb}</p>
         </ReferencePanel>
       </header>
-      <div className="paper-surface border-b border-border py-8">
-        <div className="doc-container">
-          <EdictScroll
-            image={page.image}
-            alt={page.alt}
-            width={900}
-            height={1125}
-            slip={page.label}
-            seal={["Hách", "Hòa"]}
-          >
-            <p className="label-caps">Phủ Hách Hòa · Chương {page.order}</p>
-          </EdictScroll>
-        </div>
-      </div>
 
       {/* Each section is one ruled book page: the numeral in the margin column, the text beside it */}
       <div className="paper-surface space-y-10 py-12 lg:space-y-14 lg:py-20">
@@ -58,37 +54,35 @@ export function DocPage({ to, sections }: { to: SitePath; sections: DocSection[]
                   {section.title}
                 </h2>
                 {section.note ? <p className="label-caps mt-4">{section.note}</p> : null}
-                <div className="mt-8 space-y-6">
-                  {section.paragraphs.map((text, i) =>
-                    isExample(text) ? (
-                      <p
-                        key={i}
-                        className="border-l border-primary/60 bg-card py-4 pr-4 pl-5 text-[0.95rem] leading-[1.85] text-foreground/85 italic"
-                      >
-                        {text}
-                      </p>
-                    ) : (
-                      <p key={i} className="text-base leading-[1.9] text-foreground/90">
-                        {text}
-                      </p>
-                    ),
-                  )}
+                <div className="mt-8 space-y-7">
+                  <DocBlocks blocks={toBlocks(section.paragraphs)} />
                   {section.links ? (
-                    <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-                      {section.links.map((link) => (
-                        <li key={link.label} className="border-b border-primary/30 pb-4">
-                          <a
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-start justify-between gap-3 text-foreground transition-colors hover:text-primary"
-                          >
-                            <span>{link.label}</span>
-                            <ArrowRight className="mt-1 size-4 shrink-0" aria-hidden />
-                          </a>
-                        </li>
+                    <div className="doc-links">
+                      {groupLinks(section.links).map((group) => (
+                        <div key={group.name} className="doc-links-row">
+                          {group.name ? (
+                            <h3 className="font-display text-2xl leading-tight text-primary">
+                              {group.name}
+                            </h3>
+                          ) : null}
+                          <ul className="grid gap-x-8 sm:grid-cols-2">
+                            {group.links.map((link) => (
+                              <li key={link.label}>
+                                <a
+                                  href={link.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="flex items-start justify-between gap-3 border-b border-border py-3 text-foreground transition-colors hover:text-primary"
+                                >
+                                  <span>{link.label}</span>
+                                  <ArrowRight className="mt-1 size-4 shrink-0 text-primary" aria-hidden />
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   ) : null}
                   {section.images?.map((image) => (
                     <figure key={image.src} className="mt-10">
