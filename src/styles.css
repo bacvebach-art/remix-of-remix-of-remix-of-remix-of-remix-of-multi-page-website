@@ -1359,3 +1359,34 @@ a:hover > .theme-arrow { background: var(--gold-soft); color: var(--background);
 .prize-cell b.is-wordy { font-size: 0.62rem; }
 @media (max-width: 767px) { .prize-cell span { font-size: 0.5rem; } }
 @media (min-width: 768px) { .prize-cell b.is-wordy { font-size: 0.85rem; } }
+
+/* Mật Vọng uses the shared paper sheet and semantic palette. */
+.mv-stack { display: grid; gap: 1.25rem; min-width: 0; }
+.mv-account { display: grid; gap: .5rem; border-bottom: 1px solid var(--border); margin-bottom: 2rem; padding-bottom: 1rem; font-size: .9rem; }
+.mv-account strong { color: var(--primary); }
+.mv-card { border: 1px solid var(--border); padding: clamp(1rem, 3vw, 1.6rem); min-width: 0; overflow-wrap: anywhere; }
+.mv-card h3 { font-family: var(--font-sans); color: var(--primary); font-size: 1.05rem; font-weight: 600; line-height: 1.6; }
+.mv-card header h3 { margin-top: .35rem; }
+.mv-notice { border-left: 2px solid var(--primary); padding: .8rem 1rem; background: color-mix(in oklab, var(--primary) 5%, transparent); font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; }
+.mv-form { display: grid; gap: 1rem; min-width: 0; }
+.mv-form label { display: grid; gap: .45rem; font-size: .9rem; min-width: 0; }
+.mv-form .temple-input { width: 100%; min-width: 0; max-width: 100%; }
+.mv-form textarea { resize: vertical; line-height: 1.7; }
+.mv-form .temple-btn { justify-self: start; }
+.mv-form label.mv-checkbox { display: flex; align-items: center; gap: .6rem; }
+.mv-checkbox input { flex: none; width: 1rem; height: 1rem; accent-color: var(--primary); }
+.mv-boxes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; }
+.mv-box { display: grid; align-content: center; gap: .65rem; min-height: 12rem; padding: 1rem .7rem; border: 1px solid var(--border); color: var(--foreground); background: var(--card); text-align: center; transition: border-color .2s, background .2s; }
+.mv-box strong { font-size: .9rem; line-height: 1.6; overflow-wrap: anywhere; }
+.mv-box > span:last-child { color: var(--muted-foreground); font-size: .75rem; }
+.mv-box-mark { font-family: var(--font-calligraphy); color: var(--primary); font-size: 2.5rem; }
+.mv-box.is-selected { outline: 2px solid var(--primary); outline-offset: 2px; background: color-mix(in oklab, var(--primary) 8%, var(--card)); }
+.mv-actions { display: grid; gap: .7rem; font-size: .8rem; }
+.mv-actions button { justify-self: start; text-align: left; }
+.mv-rewards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+.mv-rewards div { display: grid; gap: .4rem; padding: 1rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: .85rem; }
+.mv-rewards span { color: var(--primary); }
+.mv-prewrap { white-space: pre-wrap; }
+.mv-card summary { cursor: pointer; font-size: .9rem; line-height: 1.7; }
+.mv-detail { margin-top: 1rem; }
+@media (min-width: 768px) { .mv-boxes { grid-template-columns: repeat(3,minmax(0,1fr)); } .mv-search { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: end; } .mv-rewards { grid-template-columns: repeat(3,minmax(0,1fr)); } .mv-account { grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 1.5rem; } }

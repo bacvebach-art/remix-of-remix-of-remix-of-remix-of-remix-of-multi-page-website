@@ -12,3 +12,9 @@
 - [x] Chính Giác Cung: xin xăm (tối đa 2 lần/tuần, web chọn ngẫu nhiên một nhiệm vụ).
 - [x] Chính Giác Cung: trang QTV (cấp lượt quay, Hòa bạc, xem lịch sử).
 - [ ] Chính Giác Cung: thử các thao tác khi đã đăng nhập (quay, cúng dường, xin xăm, sổ QTV) — chờ một tài khoản đăng nhập thật.
+- [ ] Mật Vọng: kho 120 manh mối kín, ngày vụ án và quyền chính tuyến do QTV quản lý.
+- [ ] Mật Vọng: rút 6 hộp, mua 1 hộp, phong tỏa và giới hạn người tiếp cận.
+- [ ] Mật Vọng: tin đồn có kiểm duyệt, phạm vi phát tin, điều tra nguồn tin.
+- [ ] Mật Vọng: gửi suy luận, QTV chấm và tự cộng thưởng.
+- [ ] Mật Vọng: cấp lệnh, kết nối thưởng vòng quay và kiểm tra luật, giao diện.
+- [ ] Mật Vọng: manh mối gài lấy giá theo nhóm phía trước, giữ kín nhãn gài.

@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796977742033,
+      "tag": "0000_mat_vong_activities",
+      "breakpoints": true
+    }
+  ]
 }

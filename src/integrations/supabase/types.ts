@@ -14,6 +14,419 @@ export type Database = {
   }
   public: {
     Tables: {
+      mv_accounts: {
+        Row: {
+          tokens: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          tokens?: number
+          user_id: string
+        }
+        Update: {
+          tokens?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      mv_batches: {
+        Row: {
+          case_id: number
+          choices: number[]
+          consumed: boolean
+          created_at: string
+          id: string
+          keyword: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          case_id: number
+          choices: number[]
+          consumed?: boolean
+          created_at?: string
+          id?: string
+          keyword: string
+          user_id: string
+        }
+        Update: {
+          case_id?: number
+          choices?: number[]
+          consumed?: boolean
+          created_at?: string
+          id?: string
+          keyword?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mv_batches_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "mv_cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mv_cases: {
+        Row: {
+          enabled: boolean
+          id: number
+          name: string
+          start_date: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          id: number
+          name: string
+          start_date?: string | null
+        }
+        Update: {
+          enabled?: boolean
+          id?: number
+          name?: string
+          start_date?: string | null
+        }
+        Relationships: []
+      }
+      mv_checks: {
+        Row: {
+          author_name: string
+          created_at: string
+          id: string
+          post_id: string
+          success: boolean
+          user_id: string
+          witness: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          author_name?: string
+          created_at?: string
+          id?: string
+          post_id: string
+          success: boolean
+          user_id: string
+          witness?: boolean
+        }
+        Update: {
+          author_name?: string
+          created_at?: string
+          id?: string
+          post_id?: string
+          success?: boolean
+          user_id?: string
+          witness?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mv_checks_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "mv_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mv_clues: {
+        Row: {
+          capacity: number
+          case_id: number
+          enabled: boolean
+          erasable: boolean
+          erased: boolean
+          from_day: number
+          id: number
+          keyword: string
+          reduce_max: number
+          reduced: number
+          tier: number
+          to_day: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          capacity: number
+          case_id: number
+          enabled?: boolean
+          erasable?: boolean
+          erased?: boolean
+          from_day?: number
+          id: number
+          keyword: string
+          reduce_max?: number
+          reduced?: number
+          tier: number
+          to_day?: number | null
+        }
+        Update: {
+          capacity?: number
+          case_id?: number
+          enabled?: boolean
+          erasable?: boolean
+          erased?: boolean
+          from_day?: number
+          id?: number
+          keyword?: string
+          reduce_max?: number
+          reduced?: number
+          tier?: number
+          to_day?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mv_clues_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "mv_cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mv_events: {
+        Row: {
+          created_at: string
+          detail: string
+          gold: number
+          id: string
+          kind: string
+          qty: number
+          tier: number
+          tokens: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          detail?: string
+          gold?: number
+          id?: string
+          kind: string
+          qty?: number
+          tier?: number
+          tokens?: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          detail?: string
+          gold?: number
+          id?: string
+          kind?: string
+          qty?: number
+          tier?: number
+          tokens?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      mv_members: {
+        Row: {
+          audience: string
+          clan: boolean
+          mainline: boolean
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          audience?: string
+          clan?: boolean
+          mainline?: boolean
+          user_id: string
+        }
+        Update: {
+          audience?: string
+          clan?: boolean
+          mainline?: boolean
+          user_id?: string
+        }
+        Relationships: []
+      }
+      mv_posts: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          scope: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: string
+          created_at?: string
+          id: string
+          scope: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          scope?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mv_posts_id_fkey"
+            columns: ["id"]
+            isOneToOne: true
+            referencedRelation: "mv_rumors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mv_reasonings: {
+        Row: {
+          case_id: number
+          content: string
+          created_at: string
+          id: string
+          links: string
+          note: string
+          reviewed_at: string | null
+          reward: number
+          score: number | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          case_id: number
+          content: string
+          created_at?: string
+          id?: string
+          links?: string
+          note?: string
+          reviewed_at?: string | null
+          reward?: number
+          score?: number | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          case_id?: number
+          content?: string
+          created_at?: string
+          id?: string
+          links?: string
+          note?: string
+          reviewed_at?: string | null
+          reward?: number
+          score?: number | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mv_reasonings_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "mv_cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mv_receipts: {
+        Row: {
+          body: string
+          clue_id: number
+          created_at: string
+          id: string
+          tier: number
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          clue_id: number
+          created_at?: string
+          id?: string
+          tier: number
+          title: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          clue_id?: number
+          created_at?: string
+          id?: string
+          tier?: number
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mv_receipts_clue_id_fkey"
+            columns: ["clue_id"]
+            isOneToOne: false
+            referencedRelation: "mv_clues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mv_recipients: {
+        Row: {
+          post_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          post_id: string
+          user_id: string
+        }
+        Update: {
+          post_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mv_recipients_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "mv_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mv_rumors: {
+        Row: {
+          content: string
+          context: string
+          created_at: string
+          id: string
+          note: string
+          overreach: boolean
+          reviewed_at: string | null
+          scope: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: string
+          context: string
+          created_at?: string
+          id?: string
+          note?: string
+          overreach?: boolean
+          reviewed_at?: string | null
+          scope: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          context?: string
+          created_at?: string
+          id?: string
+          note?: string
+          overreach?: boolean
+          reviewed_at?: string | null
+          scope?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           character_name: string
@@ -241,6 +654,11 @@ export type Database = {
         }
         Returns: boolean
       }
+      mv_action: {
+        Args: { _action: string; _data?: Json; _user: string }
+        Returns: Json
+      }
+      mv_week_start: { Args: { _hour?: number }; Returns: string }
       temple_admin_grant: {
         Args: {
           _admin: string

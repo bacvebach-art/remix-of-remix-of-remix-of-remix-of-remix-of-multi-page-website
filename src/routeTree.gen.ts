@@ -15,6 +15,7 @@ import { Route as ChinhGiacCungRouteImport } from './routes/chinh-giac-cung'
 import { Route as CotTruyenRouteImport } from './routes/cot-truyen'
 import { Route as DinhHuongRouteImport } from './routes/dinh-huong'
 import { Route as ManhMoiRouteImport } from './routes/manh-moi'
+import { Route as MatVongRouteImport } from './routes/mat-vong'
 import { Route as NguoiChoiRouteImport } from './routes/nguoi-choi'
 import { Route as QuyenLucRouteImport } from './routes/quyen-luc'
 import { Route as VanHanhRouteImport } from './routes/van-hanh'
@@ -23,6 +24,11 @@ import { Route as ChinhGiacCungDangHuongRouteImport } from './routes/chinh-giac-
 import { Route as ChinhGiacCungQtvRouteImport } from './routes/chinh-giac-cung.qtv'
 import { Route as ChinhGiacCungVongQuayRouteImport } from './routes/chinh-giac-cung.vong-quay'
 import { Route as ChinhGiacCungXinXamRouteImport } from './routes/chinh-giac-cung.xin-xam'
+import { Route as MatVongIndexRouteImport } from './routes/mat-vong.index'
+import { Route as MatVongDieuTraRouteImport } from './routes/mat-vong.dieu-tra'
+import { Route as MatVongQtvRouteImport } from './routes/mat-vong.qtv'
+import { Route as MatVongSuyLuanRouteImport } from './routes/mat-vong.suy-luan'
+import { Route as MatVongTinDonRouteImport } from './routes/mat-vong.tin-don'
 import { Route as TaiLieuSlugRouteImport } from './routes/tai-lieu.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -53,6 +59,11 @@ const DinhHuongRoute = DinhHuongRouteImport.update({
 const ManhMoiRoute = ManhMoiRouteImport.update({
   id: '/manh-moi',
   path: '/manh-moi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MatVongRoute = MatVongRouteImport.update({
+  id: '/mat-vong',
+  path: '/mat-vong',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NguoiChoiRoute = NguoiChoiRouteImport.update({
@@ -95,6 +106,31 @@ const ChinhGiacCungXinXamRoute = ChinhGiacCungXinXamRouteImport.update({
   path: '/xin-xam',
   getParentRoute: () => ChinhGiacCungRoute,
 } as any)
+const MatVongIndexRoute = MatVongIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MatVongRoute,
+} as any)
+const MatVongDieuTraRoute = MatVongDieuTraRouteImport.update({
+  id: '/dieu-tra',
+  path: '/dieu-tra',
+  getParentRoute: () => MatVongRoute,
+} as any)
+const MatVongQtvRoute = MatVongQtvRouteImport.update({
+  id: '/qtv',
+  path: '/qtv',
+  getParentRoute: () => MatVongRoute,
+} as any)
+const MatVongSuyLuanRoute = MatVongSuyLuanRouteImport.update({
+  id: '/suy-luan',
+  path: '/suy-luan',
+  getParentRoute: () => MatVongRoute,
+} as any)
+const MatVongTinDonRoute = MatVongTinDonRouteImport.update({
+  id: '/tin-don',
+  path: '/tin-don',
+  getParentRoute: () => MatVongRoute,
+} as any)
 const TaiLieuSlugRoute = TaiLieuSlugRouteImport.update({
   id: '/tai-lieu/$slug',
   path: '/tai-lieu/$slug',
@@ -108,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/cot-truyen': typeof CotTruyenRoute
   '/dinh-huong': typeof DinhHuongRoute
   '/manh-moi': typeof ManhMoiRoute
+  '/mat-vong': typeof MatVongRouteWithChildren
   '/nguoi-choi': typeof NguoiChoiRoute
   '/quyen-luc': typeof QuyenLucRoute
   '/van-hanh': typeof VanHanhRoute
@@ -115,8 +152,13 @@ export interface FileRoutesByFullPath {
   '/chinh-giac-cung/qtv': typeof ChinhGiacCungQtvRoute
   '/chinh-giac-cung/vong-quay': typeof ChinhGiacCungVongQuayRoute
   '/chinh-giac-cung/xin-xam': typeof ChinhGiacCungXinXamRoute
+  '/mat-vong/dieu-tra': typeof MatVongDieuTraRoute
+  '/mat-vong/qtv': typeof MatVongQtvRoute
+  '/mat-vong/suy-luan': typeof MatVongSuyLuanRoute
+  '/mat-vong/tin-don': typeof MatVongTinDonRoute
   '/tai-lieu/$slug': typeof TaiLieuSlugRoute
   '/chinh-giac-cung/': typeof ChinhGiacCungIndexRoute
+  '/mat-vong/': typeof MatVongIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -131,8 +173,13 @@ export interface FileRoutesByTo {
   '/chinh-giac-cung/qtv': typeof ChinhGiacCungQtvRoute
   '/chinh-giac-cung/vong-quay': typeof ChinhGiacCungVongQuayRoute
   '/chinh-giac-cung/xin-xam': typeof ChinhGiacCungXinXamRoute
+  '/mat-vong/dieu-tra': typeof MatVongDieuTraRoute
+  '/mat-vong/qtv': typeof MatVongQtvRoute
+  '/mat-vong/suy-luan': typeof MatVongSuyLuanRoute
+  '/mat-vong/tin-don': typeof MatVongTinDonRoute
   '/tai-lieu/$slug': typeof TaiLieuSlugRoute
   '/chinh-giac-cung': typeof ChinhGiacCungIndexRoute
+  '/mat-vong': typeof MatVongIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -142,6 +189,7 @@ export interface FileRoutesById {
   '/cot-truyen': typeof CotTruyenRoute
   '/dinh-huong': typeof DinhHuongRoute
   '/manh-moi': typeof ManhMoiRoute
+  '/mat-vong': typeof MatVongRouteWithChildren
   '/nguoi-choi': typeof NguoiChoiRoute
   '/quyen-luc': typeof QuyenLucRoute
   '/van-hanh': typeof VanHanhRoute
@@ -149,8 +197,13 @@ export interface FileRoutesById {
   '/chinh-giac-cung/qtv': typeof ChinhGiacCungQtvRoute
   '/chinh-giac-cung/vong-quay': typeof ChinhGiacCungVongQuayRoute
   '/chinh-giac-cung/xin-xam': typeof ChinhGiacCungXinXamRoute
+  '/mat-vong/dieu-tra': typeof MatVongDieuTraRoute
+  '/mat-vong/qtv': typeof MatVongQtvRoute
+  '/mat-vong/suy-luan': typeof MatVongSuyLuanRoute
+  '/mat-vong/tin-don': typeof MatVongTinDonRoute
   '/tai-lieu/$slug': typeof TaiLieuSlugRoute
   '/chinh-giac-cung/': typeof ChinhGiacCungIndexRoute
+  '/mat-vong/': typeof MatVongIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -161,6 +214,7 @@ export interface FileRouteTypes {
     | '/cot-truyen'
     | '/dinh-huong'
     | '/manh-moi'
+    | '/mat-vong'
     | '/nguoi-choi'
     | '/quyen-luc'
     | '/van-hanh'
@@ -168,8 +222,13 @@ export interface FileRouteTypes {
     | '/chinh-giac-cung/qtv'
     | '/chinh-giac-cung/vong-quay'
     | '/chinh-giac-cung/xin-xam'
+    | '/mat-vong/dieu-tra'
+    | '/mat-vong/qtv'
+    | '/mat-vong/suy-luan'
+    | '/mat-vong/tin-don'
     | '/tai-lieu/$slug'
     | '/chinh-giac-cung/'
+    | '/mat-vong/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -184,8 +243,13 @@ export interface FileRouteTypes {
     | '/chinh-giac-cung/qtv'
     | '/chinh-giac-cung/vong-quay'
     | '/chinh-giac-cung/xin-xam'
+    | '/mat-vong/dieu-tra'
+    | '/mat-vong/qtv'
+    | '/mat-vong/suy-luan'
+    | '/mat-vong/tin-don'
     | '/tai-lieu/$slug'
     | '/chinh-giac-cung'
+    | '/mat-vong'
   id:
     | '__root__'
     | '/'
@@ -194,6 +258,7 @@ export interface FileRouteTypes {
     | '/cot-truyen'
     | '/dinh-huong'
     | '/manh-moi'
+    | '/mat-vong'
     | '/nguoi-choi'
     | '/quyen-luc'
     | '/van-hanh'
@@ -201,8 +266,13 @@ export interface FileRouteTypes {
     | '/chinh-giac-cung/qtv'
     | '/chinh-giac-cung/vong-quay'
     | '/chinh-giac-cung/xin-xam'
+    | '/mat-vong/dieu-tra'
+    | '/mat-vong/qtv'
+    | '/mat-vong/suy-luan'
+    | '/mat-vong/tin-don'
     | '/tai-lieu/$slug'
     | '/chinh-giac-cung/'
+    | '/mat-vong/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -212,6 +282,7 @@ export interface RootRouteChildren {
   CotTruyenRoute: typeof CotTruyenRoute
   DinhHuongRoute: typeof DinhHuongRoute
   ManhMoiRoute: typeof ManhMoiRoute
+  MatVongRoute: typeof MatVongRouteWithChildren
   NguoiChoiRoute: typeof NguoiChoiRoute
   QuyenLucRoute: typeof QuyenLucRoute
   VanHanhRoute: typeof VanHanhRoute
@@ -260,6 +331,13 @@ declare module '@tanstack/react-router' {
       path: '/manh-moi'
       fullPath: '/manh-moi'
       preLoaderRoute: typeof ManhMoiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mat-vong': {
+      id: '/mat-vong'
+      path: '/mat-vong'
+      fullPath: '/mat-vong'
+      preLoaderRoute: typeof MatVongRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/nguoi-choi': {
@@ -318,6 +396,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChinhGiacCungXinXamRouteImport
       parentRoute: typeof ChinhGiacCungRoute
     }
+    '/mat-vong/': {
+      id: '/mat-vong/'
+      path: '/'
+      fullPath: '/mat-vong/'
+      preLoaderRoute: typeof MatVongIndexRouteImport
+      parentRoute: typeof MatVongRoute
+    }
+    '/mat-vong/dieu-tra': {
+      id: '/mat-vong/dieu-tra'
+      path: '/dieu-tra'
+      fullPath: '/mat-vong/dieu-tra'
+      preLoaderRoute: typeof MatVongDieuTraRouteImport
+      parentRoute: typeof MatVongRoute
+    }
+    '/mat-vong/qtv': {
+      id: '/mat-vong/qtv'
+      path: '/qtv'
+      fullPath: '/mat-vong/qtv'
+      preLoaderRoute: typeof MatVongQtvRouteImport
+      parentRoute: typeof MatVongRoute
+    }
+    '/mat-vong/suy-luan': {
+      id: '/mat-vong/suy-luan'
+      path: '/suy-luan'
+      fullPath: '/mat-vong/suy-luan'
+      preLoaderRoute: typeof MatVongSuyLuanRouteImport
+      parentRoute: typeof MatVongRoute
+    }
+    '/mat-vong/tin-don': {
+      id: '/mat-vong/tin-don'
+      path: '/tin-don'
+      fullPath: '/mat-vong/tin-don'
+      preLoaderRoute: typeof MatVongTinDonRouteImport
+      parentRoute: typeof MatVongRoute
+    }
     '/tai-lieu/$slug': {
       id: '/tai-lieu/$slug'
       path: '/tai-lieu/$slug'
@@ -348,6 +461,25 @@ const ChinhGiacCungRouteWithChildren = ChinhGiacCungRoute._addFileChildren(
   ChinhGiacCungRouteChildren,
 )
 
+interface MatVongRouteChildren {
+  MatVongDieuTraRoute: typeof MatVongDieuTraRoute
+  MatVongQtvRoute: typeof MatVongQtvRoute
+  MatVongSuyLuanRoute: typeof MatVongSuyLuanRoute
+  MatVongTinDonRoute: typeof MatVongTinDonRoute
+  MatVongIndexRoute: typeof MatVongIndexRoute
+}
+
+const MatVongRouteChildren: MatVongRouteChildren = {
+  MatVongDieuTraRoute: MatVongDieuTraRoute,
+  MatVongQtvRoute: MatVongQtvRoute,
+  MatVongSuyLuanRoute: MatVongSuyLuanRoute,
+  MatVongTinDonRoute: MatVongTinDonRoute,
+  MatVongIndexRoute: MatVongIndexRoute,
+}
+
+const MatVongRouteWithChildren =
+  MatVongRoute._addFileChildren(MatVongRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
@@ -355,6 +487,7 @@ const rootRouteChildren: RootRouteChildren = {
   CotTruyenRoute: CotTruyenRoute,
   DinhHuongRoute: DinhHuongRoute,
   ManhMoiRoute: ManhMoiRoute,
+  MatVongRoute: MatVongRouteWithChildren,
   NguoiChoiRoute: NguoiChoiRoute,
   QuyenLucRoute: QuyenLucRoute,
   VanHanhRoute: VanHanhRoute,

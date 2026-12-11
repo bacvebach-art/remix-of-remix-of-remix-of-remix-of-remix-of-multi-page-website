@@ -21,6 +21,9 @@ export function SiteHeader() {
           <Link to="/chinh-giac-cung" activeProps={{ className: "is-active" }}>
             Chính Giác Cung
           </Link>
+          <Link to="/mat-vong" activeProps={{ className: "is-active" }}>
+            Mật Vọng
+          </Link>
         </nav>
       </div>
     </header>
