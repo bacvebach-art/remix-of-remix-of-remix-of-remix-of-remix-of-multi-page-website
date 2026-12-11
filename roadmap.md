@@ -5,9 +5,10 @@
 - [x] Xóa dải tranh cuộn ở trang chủ.
 - [x] Căn lại màn mở đầu trang chủ (ThemeHome): hết lệch, thẻ đồng nhất.
 - [x] Đổi khung tranh (HangingScroll) sang kiểu khác phù hợp hơn, một kiểu cho mọi tranh.
-- [ ] Chính Giác Cung: dữ liệu 50 quẻ, phần thưởng vòng quay, lễ vật, mốc thưởng.
-- [ ] Chính Giác Cung: đăng nhập, vai trò QTV, lưu lượt quay / công đức / quẻ theo từng người.
-- [ ] Chính Giác Cung: vòng quay Thiên Quan Tứ Phúc (QTV cấp lượt).
-- [ ] Chính Giác Cung: đảnh lễ dâng hương (tối đa 100 công đức/lần, 2 lần/tuần), mốc thưởng.
-- [ ] Chính Giác Cung: xin xăm (tối đa 2 lần/tuần, web chọn ngẫu nhiên một nhiệm vụ).
-- [ ] Chính Giác Cung: trang QTV (cấp lượt quay, Hòa bạc, xem lịch sử).
+- [x] Chính Giác Cung: dữ liệu 50 quẻ, phần thưởng vòng quay, lễ vật, mốc thưởng.
+- [x] Chính Giác Cung: đăng nhập, vai trò QTV, lưu lượt quay / công đức / quẻ theo từng người.
+- [x] Chính Giác Cung: vòng quay Thiên Quan Tứ Phúc (QTV cấp lượt).
+- [x] Chính Giác Cung: đảnh lễ dâng hương (tối đa 100 công đức/lần, 2 lần/tuần), mốc thưởng.
+- [x] Chính Giác Cung: xin xăm (tối đa 2 lần/tuần, web chọn ngẫu nhiên một nhiệm vụ).
+- [x] Chính Giác Cung: trang QTV (cấp lượt quay, Hòa bạc, xem lịch sử).
+- [ ] Chính Giác Cung: thử các thao tác khi đã đăng nhập (quay, cúng dường, xin xăm, sổ QTV) — chờ một tài khoản đăng nhập thật.

@@ -78,7 +78,7 @@ export function PrizeTrack() {
             >
               {prize ? (
                 <>
-                  <b>{prize.value}</b>
+                  <b className={prize.value.length > 3 ? "is-wordy" : undefined}>{prize.value}</b>
                   <span>{prize.unit}</span>
                 </>
               ) : (

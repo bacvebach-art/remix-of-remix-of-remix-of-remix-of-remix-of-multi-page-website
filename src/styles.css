@@ -1352,3 +1352,10 @@ a:hover > .theme-arrow { background: var(--gold-soft); color: var(--background);
   .temple-log li { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .fortune-tube.is-shaking { animation: none; } }
+.temple-sheet .doc-heading-major { margin-bottom: 1.5rem; }
+.prize-board { grid-auto-rows: 1fr; }
+.prize-cell { overflow: hidden; }
+.prize-cell span { white-space: nowrap; }
+.prize-cell b.is-wordy { font-size: 0.62rem; }
+@media (max-width: 767px) { .prize-cell span { font-size: 0.5rem; } }
+@media (min-width: 768px) { .prize-cell b.is-wordy { font-size: 0.85rem; } }
