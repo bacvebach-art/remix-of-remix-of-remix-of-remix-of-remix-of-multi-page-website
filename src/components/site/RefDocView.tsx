@@ -1,8 +1,17 @@
+import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { RefBlock, RefDoc, RefRun } from "@/content/reference/types";
 
 type Neighbour = { slug: string; title: string } | undefined;
+type Group = { name: string; docs: { slug: string; title: string }[] };
+
+// "Điều 4. Chế độ khảo khóa" keeps its wording; the article number is only set apart.
+const ARTICLE = /^(Điều\s+\d+[.:]?)\s*(.*)$/;
+const startsWithTerm = (runs: readonly RefRun[]) => {
+  const first = runs[0];
+  return runs.length > 1 && typeof first === "object" && /[:：]\s*$/.test(first.b);
+};
 
 function Runs({ runs }: { runs: readonly RefRun[] }) {
   return (
@@ -42,13 +51,20 @@ function Block({ block, id }: { block: RefBlock; id: string }) {
       </h3>
     ) : (
       <h4 id={id} className="ref-subheading">
-        {block.x}
+        {ARTICLE.test(block.x) ? (
+          <>
+            <span className="ref-article">{block.x.replace(ARTICLE, "$1")}</span>
+            {block.x.replace(ARTICLE, "$2")}
+          </>
+        ) : (
+          block.x
+        )}
       </h4>
     );
   }
   if (block.t === "p") {
     return (
-      <p className="text-base leading-[1.9] text-foreground/90">
+      <p className={startsWithTerm(block.r) ? "ref-text ref-entry" : "ref-text"}>
         <Runs runs={block.r} />
       </p>
     );
@@ -67,7 +83,8 @@ function Block({ block, id }: { block: RefBlock; id: string }) {
         <Runs runs={item} />
       </li>
     ));
-    const indent = block.d ? "ref-list ref-list-deep" : "ref-list";
+    const short = block.i.length >= 4 && block.i.every((item) => plain(item).length <= 44);
+    const indent = `ref-list${block.d ? " ref-list-deep" : ""}${short ? " ref-list-cols" : ""}`;
     return block.o ? (
       <ol className={`${indent} ref-list-ordered`} start={block.s ?? 1} type={listType(block.o)}>
         {items}
@@ -115,7 +132,25 @@ function Block({ block, id }: { block: RefBlock; id: string }) {
   );
 }
 
-export function RefDocView({ doc, prev, next }: { doc: RefDoc; prev: Neighbour; next: Neighbour }) {
+export function RefDocView({
+  doc,
+  prev,
+  next,
+  groups,
+}: {
+  doc: RefDoc;
+  prev: Neighbour;
+  next: Neighbour;
+  groups: readonly Group[];
+}) {
+  const siblings = groups.find((g) => g.name === doc.group)?.docs ?? [];
+  // On narrow screens the tab row scrolls sideways: keep the open document's tab in view.
+  const tabs = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const row = tabs.current;
+    const active = row?.querySelector<HTMLElement>("[aria-current]");
+    if (row && active) row.scrollLeft = active.offsetLeft - row.offsetLeft - 16;
+  }, [doc.slug]);
   const ids = doc.blocks.map((_, i) => `muc-${i + 1}`);
   // Jump list: the document's own major headings, or the next level when it has only one.
   const level = (l: number) =>
@@ -124,30 +159,64 @@ export function RefDocView({ doc, prev, next }: { doc: RefDoc; prev: Neighbour; 
 
   return (
     <article>
-      <header className="doc-container pt-12 lg:pt-16">
-        <Link to="/van-hanh" className="label-caps inline-flex items-center gap-2 hover:underline">
-          <ArrowLeft className="size-4" aria-hidden />
-          Tài liệu · {doc.group}
-        </Link>
-        <h1 className="mt-5 font-display text-4xl leading-tight text-balance text-primary sm:text-5xl">
+      <header className="doc-container pt-10 lg:pt-14">
+        <nav aria-label="Nhóm tài liệu" className="ref-groups">
+          <Link to="/van-hanh" className="ref-groups-back">
+            <ArrowLeft className="size-4" aria-hidden />
+            Tài liệu
+          </Link>
+          {groups.map((group) => {
+            const first = group.docs[0];
+            return first ? (
+              <Link
+                key={group.name}
+                to="/tai-lieu/$slug"
+                params={{ slug: first.slug }}
+                aria-current={group.name === doc.group ? "true" : undefined}
+              >
+                {group.name}
+              </Link>
+            ) : null;
+          })}
+        </nav>
+        <h1 className="mt-6 font-display text-4xl leading-tight text-balance text-primary sm:text-5xl">
           {doc.title}
         </h1>
+        {siblings.length > 1 ? (
+          <nav ref={tabs} aria-label={`Tài liệu trong nhóm ${doc.group}`} className="ref-tabs">
+            {siblings.map((item) => (
+              <Link
+                key={item.slug}
+                to="/tai-lieu/$slug"
+                params={{ slug: item.slug }}
+                aria-current={item.slug === doc.slug ? "page" : undefined}
+              >
+                {item.title}
+              </Link>
+            ))}
+          </nav>
+        ) : null}
       </header>
 
-      <div className="doc-container py-10 lg:py-14">
-        <div className="frame-box ref-page paper-surface">
+      <div className={`doc-container pb-10 lg:pb-14 ${siblings.length > 1 ? "" : "pt-8"}`}>
+        <div className={`frame-box ref-page paper-surface${jumps.length > 0 ? " ref-page-toc" : ""}`}>
           {jumps.length > 0 ? (
-            <nav aria-label="Các mục trong tài liệu" className="doc-jump">
-              {jumps.map((jump) => (
-                <a key={jump.id} href={`#${jump.id}`}>
-                  {jump.x}
-                </a>
-              ))}
+            <nav aria-label="Các mục trong tài liệu" className="ref-toc">
+              <p className="label-caps">Mục lục</p>
+              <ol>
+                {jumps.map((jump) => (
+                  <li key={jump.id}>
+                    <a href={`#${jump.id}`}>{jump.x}</a>
+                  </li>
+                ))}
+              </ol>
             </nav>
           ) : null}
-          {doc.blocks.map((block, i) => (
-            <Block key={i} block={block} id={ids[i] ?? ""} />
-          ))}
+          <div className="ref-body">
+            {doc.blocks.map((block, i) => (
+              <Block key={i} block={block} id={ids[i] ?? ""} />
+            ))}
+          </div>
         </div>
       </div>
 

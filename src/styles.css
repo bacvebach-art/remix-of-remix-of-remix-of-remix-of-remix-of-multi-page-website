@@ -858,11 +858,161 @@ body::after {
 }
 
 /* Reference documents: one framed page of headings, lists and ruled tables. */
+.ref-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ref-groups a {
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid transparent;
+  color: var(--muted-foreground);
+  transition: color 0.2s;
+}
+.ref-groups a:hover,
+.ref-groups a[aria-current] {
+  color: var(--primary);
+}
+.ref-groups a[aria-current] {
+  border-bottom-color: var(--primary);
+}
+.ref-groups .ref-groups-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-right: 1.5rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 0;
+  padding-bottom: 0;
+  color: var(--foreground);
+}
+/* Folder tabs: the open document's tab is the same paper as the sheet below it. */
+.ref-tabs {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 2rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ref-tabs::-webkit-scrollbar {
+  display: none;
+}
+.ref-tabs a {
+  flex: none;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  padding: 0.7rem 1.1rem 0.65rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.ref-tabs a:hover {
+  background: var(--card);
+  color: var(--foreground);
+}
+.ref-tabs a[aria-current] {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-weight: 600;
+}
 .ref-page {
+  padding: 2.5rem 2.5rem 3rem;
+}
+.ref-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-  padding: 2.5rem 2.5rem 3rem;
+  gap: 1.35rem;
+  min-width: 0;
+}
+.ref-body > :first-child {
+  padding-top: 0;
+}
+.ref-text {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: color-mix(in oklab, var(--foreground) 90%, transparent);
+}
+/* A paragraph that opens with a bold term reads as an entry: ruled on the left. */
+.ref-entry {
+  margin-top: 0.4rem;
+  border-left: 3px solid var(--primary);
+  background: color-mix(in oklab, var(--card) 45%, transparent);
+  padding: 0.85rem 1.1rem;
+}
+.ref-article {
+  margin-right: 0.7rem;
+  border: 1px solid color-mix(in oklab, var(--primary) 55%, transparent);
+  padding: 0.15rem 0.55rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ref-toc {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.5rem;
+}
+.ref-toc ol {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 0.9rem;
+  list-style: none;
+  counter-reset: toc;
+}
+.ref-toc li {
+  counter-increment: toc;
+}
+.ref-toc a {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  padding: 0.35rem 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--foreground);
+}
+.ref-toc a::before {
+  content: counter(toc, decimal-leading-zero);
+  font-size: 0.7rem;
+  line-height: 1.9;
+  color: var(--primary);
+}
+.ref-toc a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (min-width: 640px) {
+  .ref-list-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .ref-page-toc {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .ref-toc {
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    margin-bottom: 0;
+    border-right: 1px solid var(--border);
+    border-bottom: 0;
+    padding: 0 1.25rem 0 0;
+  }
 }
 .ref-page strong {
   font-weight: 600;
@@ -870,7 +1020,7 @@ body::after {
 }
 .ref-subheading {
   scroll-margin-top: 6rem;
-  padding-top: 0.5rem;
+  padding-top: 0.75rem;
   font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.5;

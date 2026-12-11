@@ -10,7 +10,16 @@ export const Route = createFileRoute("/tai-lieu/$slug")({
     if (!meta) throw notFound();
     const prev = referenceDocs[index - 1];
     const next = referenceDocs[index + 1];
+    // Tabs: every group in reading order, each with its documents.
+    const groups: { name: string; docs: { slug: string; title: string }[] }[] = [];
+    for (const d of referenceDocs) {
+      const entry = { slug: d.slug, title: d.title };
+      const found = groups.find((g) => g.name === d.group);
+      if (found) found.docs.push(entry);
+      else groups.push({ name: d.group, docs: [entry] });
+    }
     return {
+      groups,
       doc: await meta.load(),
       summary: meta.summary,
       prev: prev ? { slug: prev.slug, title: prev.title } : undefined,
@@ -27,8 +36,8 @@ export const Route = createFileRoute("/tai-lieu/$slug")({
 });
 
 function Page() {
-  const { doc, prev, next } = Route.useLoaderData();
-  return <RefDocView doc={doc} prev={prev} next={next} />;
+  const { doc, prev, next, groups } = Route.useLoaderData();
+  return <RefDocView doc={doc} prev={prev} next={next} groups={groups} />;
 }
 
 function Missing() {
