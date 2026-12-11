@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// Every painting hangs in the same scroll mount: paper border, gold hairline, rods above and below.
+// Every painting is cut to the same shape with one hairline outline; no mount or rods.
 export function HangingScroll({
   src,
   alt,

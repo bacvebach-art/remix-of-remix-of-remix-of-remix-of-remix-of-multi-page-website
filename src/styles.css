@@ -202,39 +202,17 @@
   color: var(--foreground);
   box-shadow: var(--frame-shadow);
 }
-/* Every painting is mounted as a hanging scroll: paper mount, gold hairline, a rod above and below. */
+/* Every painting is simply cut to one shape (an arch) with a single hairline around it. */
 .art-window {
-  position: relative;
-  filter: drop-shadow(var(--frame-shadow));
-}
-.art-window::before,
-.art-window::after {
-  content: "";
-  position: absolute;
-  left: -9px;
-  right: -9px;
-  height: 9px;
-  z-index: 1;
-  border-radius: 5px;
-  background: linear-gradient(180deg, var(--gold), var(--bronze));
-}
-.art-window::before {
-  top: -4px;
-}
-.art-window::after {
-  bottom: -4px;
+  --art-shape: 9999px 9999px 0 0;
 }
 .art-window-gold {
-  background: var(--paper);
-  padding: 26px 14px;
+  padding: 6px;
+  border: 1px solid var(--primary);
+  border-radius: var(--art-shape);
 }
-.art-window-mat {
-  background: var(--gold);
-  padding: 1px;
-}
-.art-window-inner {
-  background: var(--paper);
-  padding: 3px;
+.art-window-image {
+  border-radius: var(--art-shape);
 }
 .art-window img {
   display: block;
