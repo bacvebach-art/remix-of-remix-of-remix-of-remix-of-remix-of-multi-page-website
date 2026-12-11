@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "b070f6ff-ab7b-4cb8-91b7-c3e20487dd29",
-  "project_id": "a47f8b89-6136-407e-9943-112af0b1f5a2",
-  "url": "/__l5e/assets-v1/b070f6ff-ab7b-4cb8-91b7-c3e20487dd29/peony-crane.png",
-  "r2_key": "a/v1/a47f8b89-6136-407e-9943-112af0b1f5a2/b070f6ff-ab7b-4cb8-91b7-c3e20487dd29/peony-crane.png",
-  "original_filename": "peony-crane.png",
-  "size": 1592754,
   "content_type": "image/png",
-  "created_at": "2026-12-09T04:44:44Z"
+  "created_at": "2026-12-09T04:44:44Z",
+  "original_filename": "peony-crane.png",
+  "project_id": "96572625-18bc-40d2-bb7a-9737c94ef76d",
+  "r2_key": "a/v1/96572625-18bc-40d2-bb7a-9737c94ef76d/b070f6ff-ab7b-4cb8-91b7-c3e20487dd29/peony-crane.png",
+  "size": 1592754,
+  "url": "/__l5e/assets-v1/b070f6ff-ab7b-4cb8-91b7-c3e20487dd29/peony-crane.png",
+  "version": 1
 }
