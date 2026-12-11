@@ -19,6 +19,7 @@
     "cross-spawn": "7.1.2"
   },
   "dependencies": {
+    "@fontsource-variable/lexend": "^5.3.1",
     "@fontsource-variable/noto-serif": "^5.3.1",
     "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-accordion": "^1.2.12",
