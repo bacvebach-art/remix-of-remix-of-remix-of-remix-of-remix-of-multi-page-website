@@ -19,3 +19,6 @@
 - [x] Mật Vọng: cấp lệnh, kết nối thưởng vòng quay, 55 kiểm tra đạt; giao diện máy tính/điện thoại.
 - [x] Mật Vọng: manh mối gài lấy giá theo nhóm phía trước, giữ kín nhãn gài.
 - [x] Tài khoản mới: khôi phục tự tạo sổ trong bản remix và cấp QTV theo danh sách kín.
+- [x] Bản remix 12/12: khôi phục trigger tự tạo sổ khi đăng nhập (đã thử bằng tài khoản tạm, đủ 4 dòng), đưa email QTV trở lại.
+- [ ] Mật Vọng: đặt tên và ngày mở cho 5 vụ án — tên cũ chỉ có trong database, bản remix đã xóa sạch.
+- [ ] Tranh trang trí: cắt 5 ảnh người dùng gửi thành PNG trong suốt thay 3 PNG hiện tại — cần người dùng gửi lại ảnh, bản remix đã xóa tệp tải lên.
