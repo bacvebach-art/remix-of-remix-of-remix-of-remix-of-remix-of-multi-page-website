@@ -8,7 +8,8 @@ import tileStoryAsset from "@/assets/cot-truyen.png.asset.json";
 const tileStory = tileStoryAsset.url;
 import tilePowerAsset from "@/assets/cung-that-red-robes.png.asset.json";
 const tilePower = tilePowerAsset.url;
-import tileRules from "@/assets/tile-rules.jpg";
+import tileRulesAsset from "@/assets/tai-lieu.png.asset.json";
+const tileRules = tileRulesAsset.url;
 
 // One public reading order drives navigation, covers, and previous/next links.
 export const sitePages = [
