@@ -1399,3 +1399,16 @@ a:hover > .theme-arrow { background: var(--gold-soft); color: var(--background);
 @keyframes mv-investigate { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .mv-wheel.is-spinning { animation: none; } .mv-wheel { transition: none; } }
 @media (min-width: 768px) { .mv-boxes { grid-template-columns: repeat(3,minmax(0,1fr)); } .mv-search { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: end; } .mv-rewards { grid-template-columns: repeat(3,minmax(0,1fr)); } .mv-account { grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 1.5rem; } }
+
+/* Cut-out painting decorations: sit behind content, never take clicks. */
+.theme-home { position: relative; }
+.deco-swallow { position: absolute; right: 0; bottom: -2rem; width: min(30vw, 340px); opacity: .9; pointer-events: none; z-index: 0; }
+.deco-host { position: relative; }
+.deco-corner { position: absolute; top: -1rem; right: 0; pointer-events: none; z-index: 0; }
+.deco-pine { width: 130px; }
+.deco-lantern { width: 64px; top: -2.5rem; }
+@media (max-width: 767px) {
+  .deco-swallow { display: none; }
+  .deco-pine { width: 84px; }
+  .deco-lantern { width: 44px; }
+}
