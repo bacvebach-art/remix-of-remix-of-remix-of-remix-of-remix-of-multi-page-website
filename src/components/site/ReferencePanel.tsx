@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import floral from "@/assets/peony-crane.png.asset.json";
-import court from "@/assets/palace-terrace.png.asset.json";
+import floral from "@/assets/bamboo-sparrows.png.asset.json";
+import court from "@/assets/pomegranate-bird.png.asset.json";
 import { HangingScroll, type ArtShape } from "./HangingScroll";
 
 export type ReferenceLayout = "center" | "horizontal" | "vertical";
