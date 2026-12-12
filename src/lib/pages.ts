@@ -1,4 +1,5 @@
-import tilePalace from "@/assets/tile-palace.jpg";
+import tilePalaceAsset from "@/assets/gioi-thieu.png.asset.json";
+const tilePalace = tilePalaceAsset.url;
 import tileCourt from "@/assets/tile-court.jpg";
 import tileClue from "@/assets/tile-clue.jpg";
 import tileStory from "@/assets/tile-story.jpg";
