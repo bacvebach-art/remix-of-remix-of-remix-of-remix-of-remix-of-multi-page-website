@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { sitePages } from "@/lib/pages";
-import swallow from "@/assets/swallow-branch-clean.png.asset.json";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI"] as const;
 
@@ -9,7 +8,6 @@ const ROMAN = ["I", "II", "III", "IV", "V", "VI"] as const;
 export function ThemeHome() {
   return (
     <section className="theme-home site-container">
-      <img src={swallow.url} alt="" aria-hidden className="deco-swallow" />
       <div className="theme-home-title">
         <span className="theme-han" aria-hidden>
           赫和府

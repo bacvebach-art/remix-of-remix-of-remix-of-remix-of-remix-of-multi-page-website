@@ -1,7 +1,6 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { TempleAccount } from "@/components/temple/TempleAccount";
 import { useTempleState } from "@/components/temple/useTemple";
-import pine from "@/assets/pine-sprig.png.asset.json";
 
 export const Route = createFileRoute("/chinh-giac-cung")({
   component: TempleLayout,
@@ -12,7 +11,6 @@ function TempleLayout() {
   return (
     <div className="temple py-10 lg:py-14">
       <div className="doc-container deco-host">
-        <img src={pine.url} alt="" aria-hidden className="deco-corner deco-pine" />
         <p className="theme-han" lang="zh" aria-hidden>
           正覺宮
         </p>

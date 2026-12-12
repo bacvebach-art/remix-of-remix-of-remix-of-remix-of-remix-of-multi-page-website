@@ -1,6 +1,4 @@
 import type { ReactNode } from "react";
-import floral from "@/assets/bamboo-sparrows.png.asset.json";
-import court from "@/assets/pomegranate-bird.png.asset.json";
 import { HangingScroll, type ArtShape } from "./HangingScroll";
 
 export type ReferenceLayout = "center" | "horizontal" | "vertical";
@@ -44,8 +42,6 @@ export function ReferencePanel({
         priority={priority}
         className="reference-painting" />
       <div className="reference-copy">{children}</div>
-      <img src={floral.url} alt="" loading="lazy" className="reference-floral" />
-      <img src={court.url} alt="" loading="lazy" className="reference-court" />
     </div>
   );
 }
