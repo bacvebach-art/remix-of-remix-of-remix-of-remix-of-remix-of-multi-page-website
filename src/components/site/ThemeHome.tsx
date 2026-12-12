@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { sitePages } from "@/lib/pages";
-import swallow from "@/assets/swallow-branch.png.asset.json";
+import swallow from "@/assets/swallow-branch-clean.png.asset.json";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI"] as const;
 
