@@ -2,7 +2,8 @@ import tilePalace from "@/assets/tile-palace.jpg";
 import tileCourt from "@/assets/tile-court.jpg";
 import tileClue from "@/assets/tile-clue.jpg";
 import tileStory from "@/assets/tile-story.jpg";
-import tilePower from "@/assets/tile-power.jpg";
+import tilePowerAsset from "@/assets/cung-that-red-robes.png.asset.json";
+const tilePower = tilePowerAsset.url;
 import tileRules from "@/assets/tile-rules.jpg";
 
 // One public reading order drives navigation, covers, and previous/next links.
